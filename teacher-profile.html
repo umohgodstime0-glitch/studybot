@@ -1,0 +1,188 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title data-lang="title">StudyBolt — Teacher Profile</title>
+<style>
+:root {
+  --bg1:#6B73FF; --bg2:#000DFF; --card:#1e1e2f; --accent:#FFD700;
+  --input-bg: rgba(255,255,255,0.08); --input-focus: rgba(255,215,0,0.12);
+  --control-height:48px;
+}
+* { box-sizing: border-box; }
+body { margin:0; font-family:"Poppins",sans-serif; background:linear-gradient(135deg,var(--bg1),var(--bg2)); color:#fff; min-height:100vh; display:flex; align-items:center; justify-content:center; padding:24px; }
+.card { width:100%; max-width:700px; background:var(--card); border-radius:14px; padding:32px; box-shadow:0 12px 40px rgba(0,0,0,0.45); }
+h2 { color:var(--accent); margin:0 0 10px; text-align:center; }
+p.lead { color:#d9d9e6; text-align:center; margin:0 0 22px; }
+.form-row { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+@media (max-width:680px){ .form-row{ grid-template-columns:1fr; } }
+.form-group { margin-bottom:14px; display:flex; flex-direction:column; gap:8px; }
+label { color:var(--accent); font-weight:600; font-size:13px; }
+.form-control { height:var(--control-height); padding:10px 12px; border-radius:10px; border:1px solid rgba(255,255,255,0.08); background:var(--input-bg); color:#fff; font-size:15px; outline:none; width:100%; }
+select.form-control { appearance:none; background-color: var(--input-bg); color:#fff; background-image: linear-gradient(45deg, rgba(255,215,0,0.2) 50%, transparent 50%), linear-gradient(135deg, transparent 50%, rgba(255,215,0,0.2) 50%); background-position: calc(100% - 18px) calc(1em + 2px), calc(100% - 13px) calc(1em + 2px); background-size: 8px 8px, 8px 8px; background-repeat: no-repeat; }
+select.form-control option { background-color:#1e1e2f; color:#fff; }
+select.form-control option:hover { background-color:rgba(255,215,0,0.3); color:#000; }
+.form-control:focus { box-shadow:0 0 0 4px var(--input-focus); border-color:var(--accent); }
+.select-wrapper { position:relative; display:flex; gap:10px; align-items:flex-start; }
+.select-wrapper .search, .select-wrapper select { flex:1; }
+ul#countryList { position:absolute; left:0; right:0; top:calc(var(--control-height) + 14px); max-height:180px; overflow:auto; background:#1e1e2f; border-radius:8px; padding:6px 0; display:none; z-index:60; }
+ul#countryList li { padding:10px 12px; color:#fff; cursor:pointer; }
+ul#countryList li:hover { background:rgba(255,215,0,0.15); color:#000; }
+textarea.form-control { height:120px; resize:vertical; padding:12px; }
+.actions { margin-top:18px; display:flex; gap:12px; align-items:center; }
+button.primary { background:var(--accent); color:#000DFF; border:none; padding:12px 16px; border-radius:10px; cursor:pointer; font-weight:700; flex:1; }
+.back { color:var(--accent); text-decoration:underline; cursor:pointer; font-size:14px; transition:0.3s; }
+.back:hover { color:#fff; }
+.full { grid-column:1 / -1; }
+</style>
+</head>
+<body>
+<main class="card">
+<h2 data-lang="title">Teacher Profile</h2>
+<p class="lead" data-lang="subtitle">Provide your professional details to help students and institutions discover your expertise.</p>
+
+<form id="teacherForm">
+<div class="form-row">
+  <div class="form-group">
+    <label for="fullName" data-lang="fullName">Full name</label>
+    <input id="fullName" class="form-control" type="text" placeholder="" required>
+  </div>
+  <div class="form-group">
+    <label for="gender" data-lang="gender">Gender</label>
+    <select id="gender" class="form-control" required>
+      <option value="" disabled selected data-lang="select">Select</option>
+      <option data-lang="male">Male</option>
+      <option data-lang="female">Female</option>
+      <option data-lang="other">Other</option>
+    </select>
+  </div>
+</div>
+
+<div class="form-row">
+  <div class="form-group">
+    <label for="experience" data-lang="experience">Years of Experience</label>
+    <input id="experience" class="form-control" type="number" min="0" placeholder="" required>
+  </div>
+  <div class="form-group">
+    <label for="qualification" data-lang="qualification">Highest Qualification</label>
+    <select id="qualification" class="form-control" required>
+      <option value="" disabled selected data-lang="select">Select</option>
+      <option data-lang="bachelor">Bachelor’s Degree</option>
+      <option data-lang="master">Master’s Degree</option>
+      <option data-lang="phd">Doctorate / PhD</option>
+      <option data-lang="diploma">Diploma</option>
+      <option data-lang="certificate">Certificate</option>
+      <option data-lang="other">Other</option>
+    </select>
+  </div>
+</div>
+
+<div class="form-row">
+  <div class="form-group full">
+    <label for="subjects" data-lang="subjects">Subjects / Fields of Expertise</label>
+    <input id="subjects" class="form-control" type="text" placeholder="" required>
+  </div>
+</div>
+
+<div class="form-row">
+  <div class="form-group full">
+    <label for="institution" data-lang="institution">Current Institution or Organization</label>
+    <input id="institution" class="form-control" type="text" placeholder="">
+  </div>
+</div>
+
+<div class="form-row">
+  <div class="form-group full">
+    <label for="countryInput" data-lang="country">Country</label>
+    <div class="select-wrapper">
+      <input id="countryInput" class="form-control search" type="text" placeholder="">
+      <select id="countrySelect" class="form-control"></select>
+      <ul id="countryList"></ul>
+    </div>
+  </div>
+</div>
+
+<div class="form-row">
+  <div class="form-group full">
+    <label for="bio" data-lang="bio">Short Bio / Teaching Philosophy</label>
+    <textarea id="bio" class="form-control" placeholder=""></textarea>
+  </div>
+</div>
+
+<div class="actions">
+  <button class="primary" type="submit" data-lang="continue">Continue</button>
+  <a href="profile.html" class="back" data-lang="back">Back</a>
+</div>
+</form>
+</main>
+
+<script>
+// 🌍 Multi-language translations
+const translations = {
+en:{title:"Teacher Profile", subtitle:"Provide your professional details to help students and institutions discover your expertise.", fullName:"Full name", gender:"Gender", select:"Select", male:"Male", female:"Female", other:"Other", experience:"Years of Experience", qualification:"Highest Qualification", bachelor:"Bachelor’s Degree", master:"Master’s Degree", phd:"Doctorate / PhD", diploma:"Diploma", certificate:"Certificate", subjects:"Subjects / Fields of Expertise", institution:"Current Institution or Organization", country:"Country", bio:"Short Bio / Teaching Philosophy", continue:"Continue", back:"Back", alert_save:"Teacher profile saved — redirecting..."},
+zh:{title:"教师资料", subtitle:"提供您的专业信息，以帮助学生和机构发现您的专长。", fullName:"全名", gender:"性别", select:"选择", male:"男", female:"女", other:"其他", experience:"工作年限", qualification:"最高学历", bachelor:"学士学位", master:"硕士学位", phd:"博士", diploma:"文凭", certificate:"证书", subjects:"学科 / 专业领域", institution:"当前机构或组织", country:"国家", bio:"简短自我介绍 / 教学理念", continue:"继续", back:"返回", alert_save:"教师资料已保存 — 正在跳转..."},
+fr:{title:"Profil Enseignant", subtitle:"Fournissez vos informations professionnelles pour aider les étudiants et les institutions à découvrir votre expertise.", fullName:"Nom complet", gender:"Genre", select:"Sélectionner", male:"Homme", female:"Femme", other:"Autre", experience:"Années d'expérience", qualification:"Qualification la plus élevée", bachelor:"Licence", master:"Master", phd:"Doctorat / PhD", diploma:"Diplôme", certificate:"Certificat", subjects:"Sujets / Domaines d'expertise", institution:"Institution ou organisation actuelle", country:"Pays", bio:"Brève bio / Philosophie d'enseignement", continue:"Continuer", back:"Retour", alert_save:"Profil enseignant enregistré — redirection..."},
+ha:{title:"Bayanin Malami", subtitle:"Bayar da cikakken bayani don dalibai da cibiyoyi su gano ƙwarewarka.", fullName:"Cikakken suna", gender:"Jinsi", select:"Zaɓi", male:"Namiji", female:"Mace", other:"Sauran", experience:"Shekarun Kwarewa", qualification:"Matsayin Ilimi mafi Girma", bachelor:"Digiri na Farko", master:"Digiri na Masters", phd:"Digiri na PhD", diploma:"Diploma", certificate:"Takardar Shaida", subjects:"Darussa / Fannonin Kwarewa", institution:"Cibiyar da kake aiki", country:"Ƙasa", bio:"Taƙaitaccen Bayani / Hanyar Koyarwa", continue:"Ci gaba", back:"Baya", alert_save:"Bayanin malami an ajiye — ana turawa..."},
+yo:{title:"Profaili Olukọ", subtitle:"Pese alaye ọjọgbọn rẹ lati ṣe iranlọwọ fun awọn akẹkọ ati awọn ile-iṣẹ lati ṣe awari ọgbọn rẹ.", fullName:"Orukọ kikun", gender:"Ibalopo", select:"Yan", male:"Okunrin", female:"Obinrin", other:"Miran", experience:"Ọdun Iriri", qualification:"Iwe-ẹri to ga julọ", bachelor:"Iwe-ẹri Bachelor", master:"Iwe-ẹri Master", phd:"Dokita / PhD", diploma:"Diploma", certificate:"Ijẹrisi", subjects:"Awọn Koko / Awọn agbegbe Amọja", institution:"Ile-iṣẹ lọwọlọwọ", country:"Orilẹ-ede", bio:"Akọsilẹ Kúkúrú / Ilana Ikẹkọ", continue:"Tesiwaju", back:"Pada", alert_save:"Profaili olukọ ti fipamọ — nlọ siwaju..."},
+ig:{title:"Profaili Onye Nkuzi", subtitle:"Nyefee nkọwa gị iji nyere ụmụ akwụkwọ na ụlọ ọrụ chọpụta nka gị.", fullName:"Aha zuru ezu", gender:"Okike", select:"Họrọ", male:"Nwoke", female:"Nwanyi", other:"Ọzọ", experience:"Afọ nke Ahụmịhe", qualification:"Ọkwa Mmasị Kasị Elu", bachelor:"Digrii", master:"Masta", phd:"Dokita / PhD", diploma:"Diploma", certificate:"Asambodo", subjects:"Isiokwu / Ụlọ Ọrụ Mmetụta", institution:"Ụlọ ọrụ ugbu a", country:"Ọnụ ụzọ", bio:"Ntughari Nkenke / Omume Nkuzi", continue:"Gaa n'ihu", back:"Laghachi", alert_save:"Profaili onye nkuzi echekwara — na-aga n’ihu..."},
+ar:{title:"ملف المعلم", subtitle:"قدم تفاصيلك المهنية لمساعدة الطلاب والمؤسسات على اكتشاف خبرتك.", fullName:"الاسم الكامل", gender:"الجنس", select:"اختر", male:"ذكر", female:"أنثى", other:"آخر", experience:"سنوات الخبرة", qualification:"أعلى مؤهل", bachelor:"بكالوريوس", master:"ماجستير", phd:"دكتوراه / PhD", diploma:"دبلوم", certificate:"شهادة", subjects:"المواد / مجالات الخبرة", institution:"المؤسسة الحالية", country:"الدولة", bio:"نبذة قصيرة / فلسفة التدريس", continue:"استمر", back:"رجوع", alert_save:"تم حفظ ملف المعلم — جاري التحويل..."},
+es:{title:"Perfil del Profesor", subtitle:"Proporcione sus detalles profesionales para ayudar a los estudiantes e instituciones a descubrir su experiencia.", fullName:"Nombre completo", gender:"Género", select:"Seleccione", male:"Masculino", female:"Femenino", other:"Otro", experience:"Años de experiencia", qualification:"Máxima calificación", bachelor:"Licenciatura", master:"Maestría", phd:"Doctorado / PhD", diploma:"Diploma", certificate:"Certificado", subjects:"Materias / Campos de Experiencia", institution:"Institución u Organización Actual", country:"País", bio:"Breve biografía / Filosofía de enseñanza", continue:"Continuar", back:"Atrás", alert_save:"Perfil del profesor guardado — redirigiendo..."},
+sw:{title:"Profaili ya Mwalimu", subtitle:"Toa maelezo yako ya kitaalamu ili kuwasaidia wanafunzi na taasisi kugundua utaalamu wako.", fullName:"Jina kamili", gender:"Jinsia", select:"Chagua", male:"Mwanaume", female:"Mwanamke", other:"Mwingine", experience:"Miaka ya Uzoefu", qualification:"Elimu ya Juu Zaidi", bachelor:"Shahada ya Kwanza", master:"Shahada ya Uzamili", phd:"Daktari / PhD", diploma:"Diploma", certificate:"Cheti", subjects:"Masomo / Nyanja za Utaalamu", institution:"Taasis/Chuo cha sasa", country:"Nchi", bio:"Maelezo mafupi / Falsafa ya Kufundisha", continue:"Endelea", back:"Rudi", alert_save:"Profaili ya mwalimu imehifadhiwa — inabadilishwa..."}
+};
+
+// 🌍 Apply language
+const userLang = localStorage.getItem("selectedLanguageCode") || "en";
+function applyTranslations() {
+  document.querySelectorAll("[data-lang]").forEach(el=>{
+    const key = el.getAttribute("data-lang");
+    if(translations[userLang] && translations[userLang][key]) el.textContent = translations[userLang][key];
+  });
+  ["fullName","experience","subjects","institution","countryInput","bio"].forEach(id=>{
+    const el = document.getElementById(id);
+    if(el && translations[userLang] && translations[userLang][id]) el.placeholder = translations[userLang][id];
+  });
+  document.querySelectorAll("option[data-lang]").forEach(opt=>{
+    const key = opt.getAttribute("data-lang");
+    if(translations[userLang] && translations[userLang][key]) opt.textContent = translations[userLang][key];
+  });
+}
+applyTranslations();
+
+// 🌎 Country search & select
+const COUNTRIES=["Nigeria","Ghana","Kenya","South Africa","United States","United Kingdom","India","Canada","Australia","Brazil","France","Germany","China","Japan","Italy","Spain","Mexico","Egypt"];
+const countrySelect=document.getElementById('countrySelect');
+const countryInput=document.getElementById('countryInput');
+const countryListEl=document.getElementById('countryList');
+function populateSelect(list){ countrySelect.innerHTML=''; list.forEach(c=>{ const o=document.createElement('option'); o.value=c; o.textContent=c; countrySelect.appendChild(o); }); }
+populateSelect(COUNTRIES);
+countrySelect.addEventListener('change',()=>countryInput.value=countrySelect.value);
+countryInput.addEventListener('input',()=>{
+  const q=countryInput.value.trim().toLowerCase();
+  if(!q){ countryListEl.style.display='none'; populateSelect(COUNTRIES); return; }
+  const filtered=COUNTRIES.filter(c=>c.toLowerCase().includes(q));
+  countryListEl.innerHTML='';
+  if(filtered.length){
+    filtered.forEach(c=>{
+      const li=document.createElement('li'); li.textContent=c;
+      li.onclick=()=>{ countryInput.value=c; populateSelect([c]); countryListEl.style.display='none'; };
+      countryListEl.appendChild(li);
+    });
+    countryListEl.style.display='block';
+  } else countryListEl.style.display='none';
+});
+document.addEventListener('click',e=>{ if(!e.target.closest('.select-wrapper')) countryListEl.style.display='none'; });
+
+
+// 🚀 Form submission - redirect to individual-online.html
+  document.getElementById("profileForm").addEventListener("submit", e=>{
+    e.preventDefault();
+    // Optional: you can save form data to localStorage or backend here
+    window.location.href = "welcome-online.html";
+  });
+</script>
+</body>
+</html>
+
+

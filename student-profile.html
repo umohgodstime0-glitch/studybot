@@ -1,0 +1,159 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title data-lang="title">StudyBolt | Student Profile</title>
+<style>
+  body {
+    margin:0;
+    font-family:'Poppins', sans-serif;
+    background: linear-gradient(135deg,#6B73FF,#000DFF);
+    color:#fff;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:24px;
+  }
+  .card {
+    width:100%;
+    max-width:680px;
+    background: rgba(30,30,47,1);
+    border-radius:14px;
+    padding:32px;
+    box-shadow:0 12px 40px rgba(0,0,0,0.45);
+  }
+  h2 { color:#FFD700; margin-bottom:10px; text-align:center; }
+  p { color:#d9d9e6; text-align:center; margin-bottom:22px; }
+  .form-row { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  @media(max-width:680px){.form-row{grid-template-columns:1fr;}}
+  .form-group{margin-bottom:14px;display:flex;flex-direction:column;gap:8px;}
+  label{color:#FFD700;font-weight:600;font-size:13px;}
+  .form-control{
+    height:48px;
+    padding:10px 12px;
+    border-radius:10px;
+    border:1px solid rgba(255,255,255,0.08);
+    background: rgba(255,255,255,0.08);
+    color:#fff;
+    font-size:15px;
+    outline:none;
+    width:95%;
+  }
+  select.form-control { appearance:none; background-color: rgba(255,255,255,0.08); color:#fff; }
+  textarea.form-control { height:120px; resize:vertical; padding:12px; }
+  .actions{margin-top:18px;display:flex;gap:12px;align-items:center;}
+  button.primary{
+    background:#FFD700;
+    color:#000DFF;
+    border:none;
+    padding:12px 16px;
+    width: 640px;
+    border-radius:10px;
+    cursor:pointer;
+    font-weight:700;
+    flex:1;
+  }
+  .back{color:#FFD700;text-decoration:underline;cursor:pointer;font-size:14px;}
+</style>
+</head>
+<body>
+<main class="card">
+  <h2 data-lang="title">Student / Learner Profile</h2>
+  <p data-lang="subtitle">Tell us about yourself — this helps personalize your StudyBolt experience.</p>
+  <form id="profileForm">
+    <div class="form-row">
+      <div class="form-group">
+        <label for="fullName" data-lang="fullName">Full name</label>
+        <input id="fullName" class="form-control" type="text" placeholder="Jane Doe" required>
+      </div>
+      <div class="form-group">
+        <label for="age" data-lang="age">Age</label>
+        <input id="age" class="form-control" type="number" min="5" max="120" placeholder="18" required>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label for="gender" data-lang="gender">Gender</label>
+        <select id="gender" class="form-control" required>
+          <option value="" disabled selected data-lang="select">Select</option>
+          <option data-lang="male">Male</option>
+          <option data-lang="female">Female</option>
+          <option data-lang="other">Other</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="education" data-lang="education">Education level</label>
+        <select id="education" class="form-control" required>
+          <option value="" disabled selected data-lang="select">Select</option>
+          <option data-lang="primary">Primary School</option>
+          <option data-lang="secondary">Secondary / High School</option>
+          <option data-lang="college">College</option>
+          <option data-lang="undergrad">University Undergraduate</option>
+          <option data-lang="masters">Postgraduate / Masters</option>
+          <option data-lang="phd">PhD / Doctorate</option>
+          <option data-lang="vocational">Vocational / Training</option>
+          <option data-lang="independent">Independent Learner</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group" style="grid-column:1 / -1;">
+        <label for="institution" data-lang="institution">Institution (school, college, or university)</label>
+        <input id="institution" class="form-control" type="text" placeholder="University of Lagos">
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group" style="grid-column:1 / -1;">
+        <label for="studyField" data-lang="studyField">Field of study / interests</label>
+        <input id="studyField" class="form-control" type="text" placeholder="e.g. Computer Science, Biology" required>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group" style="grid-column:1 / -1;">
+        <label for="about" data-lang="about">About you</label>
+        <textarea id="about" class="form-control" placeholder="Short bio or learning goal"></textarea>
+      </div>
+    </div>
+    <div class="actions">
+      <a href="individual-profile.html">
+      <button class="primary" type="submit" data-lang="continue">Continue</button>
+      </a>
+      <a href="profile.html" class="back" data-lang="back">Back</a>
+    </div>
+  </form>
+</main>
+
+<script>
+  // 🌐 Multi-language translations (same style as working page)
+  const translations = {
+    en:{title:"Student / Learner Profile", subtitle:"Tell us about yourself — this helps personalize your StudyBolt experience.", fullName:"Full name", age:"Age", gender:"Gender", education:"Education level", select:"Select", male:"Male", female:"Female", other:"Other", primary:"Primary School", secondary:"Secondary / High School", college:"College", undergrad:"University Undergraduate", masters:"Postgraduate / Masters", phd:"PhD / Doctorate", vocational:"Vocational / Training", independent:"Independent Learner", institution:"Institution (school, college, or university)", studyField:"Field of study / interests", about:"About you", continue:"Continue", back:"Back"},
+    zh:{title:"学生 / 学习者资料", subtitle:"告诉我们关于你的信息 — 这有助于个性化你的 StudyBolt 体验。", fullName:"姓名", age:"年龄", gender:"性别", education:"学历", select:"请选择", male:"男", female:"女", other:"其他", primary:"小学", secondary:"中学 / 高中", college:"学院", undergrad:"大学本科", masters:"硕士 / 研究生", phd:"博士 / 博士学位", vocational:"职业培训", independent:"独立学习者", institution:"机构（学校、学院或大学）", studyField:"学习领域 / 兴趣", about:"关于你", continue:"继续", back:"返回"},
+    fr:{title:"Profil étudiant / apprenant", subtitle:"Parlez-nous de vous — cela aide à personnaliser votre expérience StudyBolt.", fullName:"Nom complet", age:"Âge", gender:"Sexe", education:"Niveau d'éducation", select:"Sélectionner", male:"Homme", female:"Femme", other:"Autre", primary:"École primaire", secondary:"Collège / Lycée", college:"Collège", undergrad:"Université", masters:"Master", phd:"Doctorat", vocational:"Formation professionnelle", independent:"Apprenant indépendant", institution:"Établissement (école, collège ou université)", studyField:"Domaine d'étude / intérêts", about:"À propos de vous", continue:"Continuer", back:"Retour"},
+    sw:{title:"Profaili ya Mwanafunzi", subtitle:"Tuambie kuhusu wewe — hii inasaidia kubinafsisha uzoefu wako wa StudyBolt.", fullName:"Jina kamili", age:"Umri", gender:"Jinsia", education:"Elimu", select:"Chagua", male:"Mwanaume", female:"Mwanamke", other:"Nyingine", primary:"Shule ya Msingi", secondary:"Shule ya Sekondari", college:"Chuo", undergrad:"Chuo Kikuu", masters:"Masters", phd:"PhD", vocational:"Mafunzo ya Kazi", independent:"Mwanafunzi wa Kujitegemea", institution:"Shule / Chuo", studyField:"Shughuli za kujifunza / maslahi", about:"Kuhusu wewe", continue:"Endelea", back:"Rudi"},
+    ha:{title:"Bayani na Dalibi / Mai Koyo", subtitle:"Fadi mana game da kanka — wannan yana taimakawa daidaita kwarewarka a StudyBolt.", fullName:"Cikakken suna", age:"Shekara", gender:"Jinsi", education:"Matsayin ilimi", select:"Zaɓi", male:"Namiji", female:"Mace", other:"Sauran", primary:"Makarantar Firamare", secondary:"Makarantar Sakandare", college:"Kwaleji", undergrad:"Jami'ar Digiri na Farko", masters:"Digiri na biyu / Masters", phd:"PhD / Doctorate", vocational:"Koyon sana'a", independent:"Mai koyo na kai", institution:"Cibiyar karatu (makaranta, kwaleji ko jami'a)", studyField:"Fannin karatu / Sha'awa", about:"Game da kai", continue:"Ci gaba", back:"Baya"},
+    yo:{title:"Profaili Akẹ́kọ̀ọ́", subtitle:"Sọ fun wa nipa ara rẹ — eyi yoo ṣe iranlọwọ lati ṣe akanṣe iriri StudyBolt rẹ.", fullName:"Orukọ kikun", age:"Ọmọ ọdún", gender:"Ibalopo", education:"Ipele ẹkọ", select:"Yan", male:"Okunrin", female:"Obinrin", other:"Miràn", primary:"Ile-iwe alakọbẹrẹ", secondary:"Ile-iwe giga / Secondary", college:"Kọlẹji", undergrad:"Yunifásitì Undergraduate", masters:"Postgraduate / Masters", phd:"PhD / Doctorate", vocational:"Ikẹkọ iṣẹ", independent:"Akẹ́kọ̀ọ́ olominira", institution:"Ẹgbẹ ile-iwe / kọlẹji / yunifásitì", studyField:"Ere ìmọ̀ / àwọn ìfé", about:"Nípa rẹ", continue:"Tẹsiwaju", back:"Padà"},
+    ig:{title:"Profaili Onye Mmụta", subtitle:"Kọwa banyere onwe gị — nke a na-enyere ịhazi ahụmịhe StudyBolt gị.", fullName:"Aha zuru ezu", age:"Afọ", gender:"Okike", education:"Ọkwa agụmakwụkwọ", select:"Họrọ", male:"Nwoke", female:"Nwanyi", other:"Ozo", primary:"Ụlọ akwụkwọ praịmarị", secondary:"Ụlọ akwụkwọ sekọndrị", college:"Kọleji", undergrad:"Mahadum Undergraduate", masters:"Postgraduate / Masters", phd:"PhD / Doctorate", vocational:"Ọzụzụ ọrụ", independent:"Onye Mmụta onwe ya", institution:"Ụlọ akwụkwọ / kọleji / mahadum", studyField:"Ọhụụ ọmụmụ / mmasị", about:"Banyere gị", continue:"Gaa n’ihu", back:"Laghachi"},
+    ar:{title:"ملف الطالب / المتعلم", subtitle:"أخبرنا عن نفسك — هذا يساعد على تخصيص تجربتك في StudyBolt.", fullName:"الاسم الكامل", age:"العمر", gender:"الجنس", education:"المستوى التعليمي", select:"اختر", male:"ذكر", female:"أنثى", other:"آخر", primary:"المدرسة الابتدائية", secondary:"الثانوية / المدرسة العليا", college:"الكلية", undergrad:"الجامعة", masters:"الدراسات العليا / ماجستير", phd:"الدكتوراه", vocational:"التدريب المهني", independent:"متعلم مستقل", institution:"المؤسسة (المدرسة أو الكلية أو الجامعة)", studyField:"مجال الدراسة / الاهتمامات", about:"عن نفسك", continue:"متابعة", back:"رجوع"}
+  };
+
+  // ✅ Apply language same as other pages
+  const userLang = localStorage.getItem("selectedLanguageCode") || "zh";
+  const elements = document.querySelectorAll("[data-lang]");
+  if(translations[userLang]){
+    elements.forEach(el=>{
+      const key = el.getAttribute("data-lang");
+      if(translations[userLang][key]) el.textContent = translations[userLang][key];
+    });
+  }
+// 🚀 Form submission - redirect to individual-online.html
+  document.getElementById("profileForm").addEventListener("submit", e=>{
+    e.preventDefault();
+    // Optional: you can save form data to localStorage or backend here
+    window.location.href = "welcome-online.html";
+  });
+</script>
+</body>
+</html>

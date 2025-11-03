@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title data-lang="title">Welcome Offline - StudyBolt</title>
+<style>
+:root {
+  --bg1:#6B73FF; --bg2:#000DFF; --card:#1e1e2f; --accent:#FFD700;
+  --control-height:48px;
+  --feature-color:#FFD700;
+}
+*{box-sizing:border-box;}
+body {
+  margin:0; font-family:"Poppins",sans-serif; background:linear-gradient(135deg,var(--bg1),var(--bg2));
+  color:#fff; min-height:100vh; display:flex; align-items:center; justify-content:center; padding:24px;
+}
+.card { 
+  width:100%; max-width:720px; background:var(--card); border-radius:18px; padding:36px; box-shadow:0 12px 60px rgba(0,0,0,0.6); 
+  text-align:center; transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+.card:hover { transform: translateY(-5px); box-shadow:0 20px 80px rgba(0,0,0,0.7);}
+h1 { color:var(--accent); margin-bottom:6px; font-size:28px; }
+h2 { color:#fff; font-size:20px; margin-bottom:24px; font-weight:400; }
+.features { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:28px; }
+.feature { background:rgba(255,255,255,0.05); padding:16px; border-radius:12px; display:flex; align-items:center; gap:12px; }
+.feature-icon { font-size:24px; color:var(--feature-color); }
+button.primary { background:var(--accent); color:#000DFF; border:none; padding:14px 28px; border-radius:12px; cursor:pointer; font-weight:700; font-size:16px; transition:0.3s; }
+button.primary:hover { background:#ffea70; }
+.studybolt-logo { font-weight:700; font-size:28px; color:var(--accent); margin-bottom:12px; display:block; }
+img.hero { max-width:200px; margin-bottom:20px; border-radius:12px; }
+@media(max-width:600px){ .features{grid-template-columns:1fr;} }
+</style>
+</head>
+<body>
+<main class="card">
+  <span class="studybolt-logo">StudyBolt</span>
+  <img src="https://via.placeholder.com/200x120.png?text=Offline+Mode" alt="Offline illustration" class="hero">
+  <h1 data-lang="title">Welcome Offline!</h1>
+  <h2 data-lang="subtitle">Your organization can manage courses, track students, and use AI with limited data usage.</h2>
+
+  <div class="features">
+    <div class="feature"><span class="feature-icon">🏫</span><span data-lang="feature_manage">Manage Students & Courses</span></div>
+    <div class="feature"><span class="feature-icon">💾</span><span data-lang="feature_offline">Low Data / Offline Mode</span></div>
+    <div class="feature"><span class="feature-icon">📊</span><span data-lang="feature_progress">Track Student Progress</span></div>
+    <div class="feature"><span class="feature-icon">🤖</span><span data-lang="feature_ai">AI Assistance Limited to Courses</span></div>
+  </div>
+
+  <button class="primary" id="continueBtn" data-lang="continue">Continue</button>
+</main>
+
+<script>
+// 🌍 Translations
+const translations = {
+en:{title:"Welcome Offline!", subtitle:"Your organization can manage courses, track students, and use AI with limited data usage.", continue:"Continue", feature_manage:"Manage Students & Courses", feature_offline:"Low Data / Offline Mode", feature_progress:"Track Student Progress", feature_ai:"AI Assistance Limited to Courses"},
+fr:{title:"Bienvenue hors ligne !", subtitle:"Votre organisation peut gérer les cours, suivre les étudiants et utiliser l'IA avec une utilisation limitée des données.", continue:"Continuer", feature_manage:"Gérer les étudiants et les cours", feature_offline:"Mode hors ligne / faible données", feature_progress:"Suivre la progression des étudiants", feature_ai:"Assistance IA limitée aux cours"},
+zh:{title:"离线欢迎！", subtitle:"您的组织可以管理课程、跟踪学生，并在有限数据使用下使用 AI。", continue:"继续", feature_manage:"管理学生与课程", feature_offline:"低数据 / 离线模式", feature_progress:"跟踪学生进度", feature_ai:"AI 仅限课程辅助"},
+es:{title:"¡Bienvenido sin conexión!", subtitle:"Su organización puede gestionar cursos, rastrear estudiantes y usar IA con uso limitado de datos.", continue:"Continuar", feature_manage:"Gestionar estudiantes y cursos", feature_offline:"Modo sin conexión / Bajo consumo de datos", feature_progress:"Rastrear progreso estudiantil", feature_ai:"Asistencia de IA limitada a cursos"},
+ar:{title:"مرحبًا بدون اتصال!", subtitle:"يمكن لمؤسستك إدارة الدورات، تتبع الطلاب، واستخدام الذكاء الاصطناعي مع استخدام محدود للبيانات.", continue:"استمر", feature_manage:"إدارة الطلاب والدورات", feature_offline:"وضع عدم الاتصال / بيانات منخفضة", feature_progress:"تتبع تقدم الطلاب", feature_ai:"المساعدة عبر الذكاء الاصطناعي محدودة بالدورات"},
+de:{title:"Willkommen offline!", subtitle:"Ihre Organisation kann Kurse verwalten, Schüler verfolgen und KI mit begrenzter Datennutzung nutzen.", continue:"Weiter", feature_manage:"Schüler & Kurse verwalten", feature_offline:"Offline-Modus / Geringer Datenverbrauch", feature_progress:"Schülerfortschritt verfolgen", feature_ai:"KI-Unterstützung auf Kurse beschränkt"},
+pt:{title:"Bem-vindo offline!", subtitle:"Sua organização pode gerenciar cursos, acompanhar alunos e usar IA com uso limitado de dados.", continue:"Continuar", feature_manage:"Gerenciar alunos e cursos", feature_offline:"Modo offline / Baixo uso de dados", feature_progress:"Acompanhar progresso dos alunos", feature_ai:"Assistência de IA limitada aos cursos"},
+ru:{title:"Добро пожаловать офлайн!", subtitle:"Ваша организация может управлять курсами, отслеживать студентов и использовать ИИ с ограниченным использованием данных.", continue:"Продолжить", feature_manage:"Управление студентами и курсами", feature_offline:"Оффлайн / Мало данных", feature_progress:"Отслеживание прогресса студентов", feature_ai:"ИИ помощь ограничена курсами"},
+hi:{title:"ऑफलाइन स्वागत है!", subtitle:"आपका संगठन पाठ्यक्रम प्रबंधित कर सकता है, छात्रों को ट्रैक कर सकता है और सीमित डेटा उपयोग के साथ AI का उपयोग कर सकता है।", continue:"जारी रखें", feature_manage:"छात्र और पाठ्यक्रम प्रबंधित करें", feature_offline:"कम डेटा / ऑफलाइन मोड", feature_progress:"छात्र प्रगति ट्रैक करें", feature_ai:"कोर्स तक सीमित AI सहायता"},
+ja:{title:"オフラインへようこそ！", subtitle:"組織はコースを管理し、学生を追跡し、制限されたデータ使用でAIを利用できます。", continue:"続行", feature_manage:"学生とコースを管理", feature_offline:"低データ / オフラインモード", feature_progress:"学生の進捗を追跡", feature_ai:"コース限定AI支援"},
+sw:{title:"Karibu kwa nje mtandaoni!", subtitle:"Shirika lako linaweza kusimamia kozi, kufuatilia wanafunzi, na kutumia AI kwa matumizi ya data kidogo.", continue:"Endelea", feature_manage:"Simamia Wanafunzi & Kozi", feature_offline:"Matumizi ya Data Chache / Offline", feature_progress:"Fuatilia Maendeleo ya Wanafunzi", feature_ai:"Msaada wa AI kwa Kozi Pekee"},
+ha:{title:"Maraba Offline!", subtitle:"Ƙungiyarku na iya sarrafa kwasa-kwasai, bin diddigin ɗalibai, kuma amfani da AI tare da ƙarancin bayanai.", continue:"Ci gaba", feature_manage:"Sarrafa Dalibai & Kwasa-kwasai", feature_offline:"Ƙarancin Bayanai / Offline Mode", feature_progress:"Bi Cigaban Dalibai", feature_ai:"Taimako na AI yana iyakance ga kwasa-kwasai"},
+yo:{title:"Kaabo Laisi Ayelujara!", subtitle:"Agbari rẹ le ṣakoso awọn ẹkọ, tọpa awọn ọmọ ile-iwe, ki o lo AI pẹlu data to lopin.", continue:"Tesiwaju", feature_manage:"Ṣakoso Awọn ọmọ ile-iwe & Awọn Ẹkọ", feature_offline:"Lilo Data Kekere / Offline Mode", feature_progress:"Tọpa Ilọsiwaju Akẹkọ", feature_ai:"Iranlọwọ AI to lopin si Awọn ẹkọ"},
+ig:{title:"Nnọọ Offline!", subtitle:"Ọganizashọn gị nwere ike ijikwa ọmụmụ, soro ndị na-amụta, ma jiri AI na obere data.", continue:"Gaa n'ihu", feature_manage:"Jikwaa Ndị Mmụta & Nkuzi", feature_offline:"Obere Data / Offline Mode", feature_progress:"Soro Mmepe Ndị Mmụta", feature_ai:"Enyemaka AI Naanị Maka Nkuzi"},
+tr:{title:"Çevrimdışı Hoşgeldiniz!", subtitle:"Kuruluşunuz kursları yönetebilir, öğrencileri takip edebilir ve sınırlı veri ile AI kullanabilir.", continue:"Devam", feature_manage:"Öğrencileri & Kursları Yönet", feature_offline:"Düşük Veri / Çevrimdışı Mod", feature_progress:"Öğrenci İlerlemesini Takip Et", feature_ai:"AI Yardımı Sadece Kurslarla Sınırlıdır"},
+ko:{title:"오프라인 환영합니다!", subtitle:"조직에서 코스를 관리하고 학생을 추적하며 제한된 데이터로 AI를 사용할 수 있습니다.", continue:"계속", feature_manage:"학생 및 코스 관리", feature_offline:"저데이터 / 오프라인 모드", feature_progress:"학생 진행 상황 추적", feature_ai:"AI 지원은 코스에 한정됨"}
+};
+
+// 🌎 Apply translations based on user preference
+const userLang = localStorage.getItem("selectedLanguageCode") || "en";
+function applyTranslations(){
+  document.querySelectorAll("[data-lang]").forEach(el=>{
+    const key = el.getAttribute("data-lang");
+    if(translations[userLang] && translations[userLang][key]) el.textContent = translations[userLang][key];
+  });
+}
+applyTranslations();
+
+// Continue button action
+document.getElementById("continueBtn").addEventListener("click", ()=>{
+  // Replace with actual next page
+  window.location.href = "offline-permision.html";
+});
+</script>
+</body>
+</html>

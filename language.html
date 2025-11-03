@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Language Selection</title>
+  <style>
+    body {
+      margin:0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #6B73FF, #000DFF);
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .container {
+      max-width: 600px;
+      width: 90%;
+      background: #1e1e2f;
+      padding: 40px;
+      border-radius: 15px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+      text-align: center;
+    }
+    h1 {
+      font-size: 28px;
+      margin-bottom: 30px;
+      font-weight: 600;
+    }
+    #search {
+      width: 100%;
+      padding: 14px 20px;
+      font-size: 16px;
+      border-radius: 10px;
+      border: none;
+      outline: none;
+      box-sizing: border-box;
+      margin-bottom: 20px;
+    }
+    #list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      max-height: 350px;
+      overflow-y: auto;
+      background: #2c2c3c;
+      border-radius: 10px;
+      display: none;
+    }
+    #list li {
+      padding: 12px 20px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    #list li:hover {
+      background-color: #FFD700;
+      color: #000;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Choose Your Language</h1>
+    <input type="text" id="search" placeholder="Type to search…">
+    <ul id="list"></ul>
+  </div>
+
+  <script>
+    const languages = {
+      "aa":"Afar","ab":"Abkhazian","ae":"Avestan","af":"Afrikaans","ak":"Akan",
+      "am":"Amharic","an":"Aragonese","ar":"Arabic","as":"Assamese","av":"Avaric",
+      "ay":"Aymara","az":"Azerbaijani","ba":"Bashkir","be":"Belarusian","bg":"Bulgarian",
+      "bh":"Bihari","bi":"Bislama","bm":"Bambara","bn":"Bengali","bo":"Tibetan",
+      "br":"Breton","bs":"Bosnian","ca":"Catalan","ce":"Chechen","ch":"Chamorro",
+      "co":"Corsican","cr":"Cree","cs":"Czech","cu":"Old Church Slavonic","cv":"Chuvash",
+      "cy":"Welsh","da":"Danish","de":"German","dv":"Divehi","dz":"Dzongkha",
+      "ee":"Ewe","el":"Greek","en":"English","eo":"Esperanto","es":"Spanish",
+      "et":"Estonian","eu":"Basque","fa":"Persian","ff":"Fula","fi":"Finnish",
+      "fj":"Fijian","fo":"Faroese","fr":"French","fy":"Western Frisian","ga":"Irish",
+      "gd":"Scottish Gaelic","gl":"Galician","gu":"Gujarati","gv":"Manx","ha":"Hausa",
+      "he":"Hebrew","hi":"Hindi","ho":"Hiri Motu","hr":"Croatian","ht":"Haitian Creole",
+      "hu":"Hungarian","hy":"Armenian","hz":"Herero","ia":"Interlingua","id":"Indonesian",
+      "ie":"Occidental","ig":"Igbo","ii":"Sichuan Yi","ik":"Inupiaq","io":"Ido",
+      "is":"Icelandic","it":"Italian","iu":"Inuktitut","ja":"Japanese","jv":"Javanese",
+      "ka":"Georgian","kg":"Kongo","ki":"Kikuyu","kj":"Kwanyama","kk":"Kazakh",
+      "kl":"Kalaallisut","km":"Khmer","kn":"Kannada","ko":"Korean","kr":"Kanuri",
+      "ks":"Kashmiri","ku":"Kurdish","kv":"Komi","kw":"Cornish","ky":"Kyrgyz",
+      "la":"Latin","lb":"Luxembourgish","lg":"Ganda","li":"Limburgish","ln":"Lingala",
+      "lo":"Lao","lt":"Lithuanian","lu":"Luba‑Katanga","lv":"Latvian","mg":"Malagasy",
+      "mh":"Marshallese","mi":"Māori","mk":"Macedonian","ml":"Malayalam","mn":"Mongolian",
+      "mo":"Moldovan","mr":"Marathi","ms":"Malay","mt":"Maltese","my":"Burmese",
+      "na":"Nauru","nb":"Norwegian Bokmål","nd":"North Ndebele","ne":"Nepali","ng":"Ndonga",
+      "nl":"Dutch","nn":"Norwegian Nynorsk","no":"Norwegian","nr":"South Ndebele","nv":"Navajo",
+      "ny":"Chichewa","oc":"Occitan","oj":"Ojibwa","om":"Oromo","or":"Oriya",
+      "os":"Ossetian","pa":"Panjabi","pi":"Pāli","pl":"Polish","ps":"Pashto",
+      "pt":"Portuguese","qu":"Quechua","rm":"Romansh","rn":"Kirundi","ro":"Romanian",
+      "ru":"Russian","rw":"Kinyarwanda","sa":"Sanskrit","sc":"Sardinian","sd":"Sindhi",
+      "se":"Northern Sami","sg":"Sango","sh":"Serbo‐Croatian","si":"Sinhala","sk":"Slovak",
+      "sl":"Slovenian","sm":"Samoan","sn":"Shona","so":"Somali","sq":"Albanian",
+      "sr":"Serbian","ss":"Swati","st":"Sotho, Southern","su":"Sundanese","sv":"Swedish",
+      "sw":"Swahili","ta":"Tamil","te":"Telugu","tg":"Tajik","th":"Thai","ti":"Tigrinya",
+      "tk":"Turkmen","tl":"Tagalog","tn":"Tswana","to":"Tonga","tr":"Turkish",
+      "ts":"Tsonga","tt":"Tatar","tw":"Twi","ty":"Tahitian","ug":"Uighur",
+      "uk":"Ukrainian","ur":"Urdu","uz":"Uzbek","ve":"Venda","vi":"Vietnamese",
+      "vo":"Volapük","wa":"Walloon","wo":"Wolof","xh":"Xhosa","yi":"Yiddish",
+      "yo":"Yoruba","za":"Zhuang","zh":"Chinese","zu":"Zulu"
+    };
+
+    const listEl = document.getElementById('list');
+    const searchEl = document.getElementById('search');
+
+    function render(filter="") {
+      listEl.innerHTML = "";
+      const keys = Object.keys(languages);
+      const filtered = keys.filter(k => languages[k].toLowerCase().includes(filter.toLowerCase()));
+      filtered.forEach(code => {
+        const li = document.createElement('li');
+        li.textContent = languages[code] + ` (${code})`;
+    li.addEventListener('click', () => {
+          localStorage.setItem('selectedLanguageCode', code);
+          localStorage.setItem('selectedLanguageName', languages[code]);
+          // redirect to next page
+          window.location.href = 'welcome.html';
+        });
+        listEl.appendChild(li);
+      });
+      listEl.style.display = filtered.length > 0 ? "block" : "none";
+    }
+
+    // initial render
+    render();
+
+    // search input listener
+    searchEl.addEventListener('input', e => {
+      render(e.target.value);
+    });
+  </script>
+  <script src ="translate.js"></script>
+</body>
+</html>

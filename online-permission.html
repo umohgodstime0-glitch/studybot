@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title data-lang="title">StudyBolt | Online User Setup</title>
+<style>
+:root {
+  --bg1:#6B73FF; --bg2:#000DFF; --card:#1e1e2f; --accent:#FFD700;
+}
+body {
+  margin:0; font-family:'Poppins',sans-serif; background:linear-gradient(135deg,var(--bg1),var(--bg2));
+  color:#fff; display:flex; justify-content:center; align-items:center; min-height:100vh; padding:24px;
+}
+.card { width:100%; max-width:720px; background:var(--card); border-radius:14px; padding:36px; box-shadow:0 12px 40px rgba(0,0,0,0.45);}
+h2 { text-align:center; color:var(--accent); margin-bottom:8px; }
+p.lead { text-align:center; color:#d9d9e6; margin-bottom:24px; }
+#videoPreview { width:100%; border-radius:12px; margin-bottom:12px; background:#000; object-fit:cover; }
+#audioMeter { height:10px; width:100%; background:rgba(255,255,255,0.1); border-radius:5px; overflow:hidden; margin-bottom:16px;}
+#audioFill { height:100%; width:0%; background:var(--accent); transition:width 0.05s linear;}
+button.primary { width:100%; padding:12px; border:none; border-radius:10px; font-weight:700; cursor:pointer; background:var(--accent); color:#000DFF; transition:.3s;}
+button.primary:hover{background:#ffea70;}
+a.back { display:block; text-align:center; color:var(--accent); margin-top:12px; text-decoration:underline; }
+</style>
+</head>
+<body>
+<main class="card">
+  <h2 data-lang="title">Online User Setup</h2>
+  <p class="lead" data-lang="subtitle">Allow StudyBolt to access your camera and microphone for a personalized study experience.</p>
+  <video id="videoPreview" autoplay playsinline></video>
+  <div id="audioMeter"><div id="audioFill"></div></div>
+  <button class="primary" id="continueBtn" data-lang="continue">Continue</button>
+  <a href="profile.html" class="back" data-lang="back">Back</a>
+</main>
+
+<script>
+// 🌐 Multi-language support
+const translations = {
+en:{title:"Online User Setup", subtitle:"Allow StudyBolt to access your camera and microphone for a personalized study experience.", continue:"Continue", back:"Back"},
+zh:{title:"在线用户设置", subtitle:"允许 StudyBolt 访问您的摄像头和麦克风以获得个性化学习体验。", continue:"继续", back:"返回"},
+fr:{title:"Configuration de l'utilisateur en ligne", subtitle:"Autorisez StudyBolt à accéder à votre caméra et microphone pour une expérience d'apprentissage personnalisée.", continue:"Continuer", back:"Retour"},
+ha:{title:"Saitin Mai Amfani na Yanar Gizo", subtitle:"Bada izinin StudyBolt amfani da kyamara da makirufo don kyakkyawan kwarewar koyo.", continue:"Ci gaba", back:"Baya"},
+yo:{title:"Eto Olumulo Lori Ayelujara", subtitle:"Fọwọsi StudyBolt lati wọle si kamẹra ati maíkúròfó rẹ fun iriri ikẹkọ ti ara ẹni.", continue:"Tesiwaju", back:"Pada"},
+ig:{title:"Ntinye Onye Ọnline", subtitle:"Kwe ka StudyBolt nweta igwefoto na maikrosụkọ gị maka mmụta nke ọma.", continue:"Gaa n'ihu", back:"Laghachi"},
+ar:{title:"إعداد المستخدم عبر الإنترنت", subtitle:"اسمح لـ StudyBolt بالوصول إلى الكاميرا والميكروفون لتجربة دراسة شخصية.", continue:"استمر", back:"رجوع"},
+sw:{title:"Mipangilio ya Mtumiaji Mtandaoni", subtitle:"Ruhusu StudyBolt kupata kamera na kipaza sauti chako kwa uzoefu wa kujifunza binafsi.", continue:"Endelea", back:"Rudi"},
+es:{title:"Configuración del Usuario en Línea", subtitle:"Permita que StudyBolt acceda a su cámara y micrófono para una experiencia de estudio personalizada.", continue:"Continuar", back:"Atrás"}
+};
+
+const userLang = localStorage.getItem("selectedLanguageCode") || "en";
+document.querySelectorAll("[data-lang]").forEach(el=>{
+  const key=el.getAttribute("data-lang");
+  if(translations[userLang] && translations[userLang][key]) el.textContent = translations[userLang][key];
+});
+
+// 🌍 Get camera & mic permission and stream
+async function startCapture(){
+  try{
+    const stream = await navigator.mediaDevices.getUserMedia({ video:{facingMode:"user", width:{ideal:1280}, height:{ideal:720}}, audio:{echoCancellation:true, noiseSuppression:true, sampleRate:48000}});
+    const videoEl = document.getElementById("videoPreview");
+    videoEl.srcObject = stream;
+
+    // Audio meter
+    const audioCtx = new AudioContext();
+    const source = audioCtx.createMediaStreamSource(stream);
+    const analyser = audioCtx.createAnalyser();
+    analyser.fftSize = 512; // faster updates
+    source.connect(analyser);
+    analyser.connect(audioCtx.destination);
+    const dataArray = new Uint8Array(analyser.frequencyBinCount);
+    const fill = document.getElementById("audioFill");
+
+    function updateMeter(){
+      analyser.getByteFrequencyData(dataArray);
+      const avg = dataArray.reduce((a,b)=>a+b)/dataArray.length;
+      fill.style.width = Math.min(avg,100)+"%";
+      requestAnimationFrame(updateMeter);
+    }
+    updateMeter();
+
+  }catch(err){
+    alert("Please allow camera and microphone access to continue.");
+  }
+}
+startCapture();
+
+// Continue button
+document.getElementById("continueBtn").addEventListener("click",()=>window.location.href="subscription.html");
+</script>
+</body>
+</html>

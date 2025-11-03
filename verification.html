@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title data-lang="title">StudyBolt | Offline Verification</title>
+<style>
+:root {
+  --bg1:#6B73FF; --bg2:#000DFF; --card:#1e1e2f; --accent:#FFD700;
+  --input-bg:rgba(255,255,255,0.08);
+}
+*{box-sizing:border-box;}
+body {
+  margin:0;
+  font-family:'Poppins',sans-serif;
+  background:linear-gradient(135deg,var(--bg1),var(--bg2));
+  color:#fff;
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:24px;
+}
+.card {
+  width:100%; max-width:800px; background:var(--card);
+  border-radius:14px; padding:40px;
+  box-shadow:0 12px 40px rgba(0,0,0,0.45);
+  text-align:center;
+}
+h2 { color:var(--accent); margin-bottom:12px; }
+p.lead { color:#d9d9e6; margin-bottom:24px; }
+#planDisplay { font-size:18px; margin:12px 0; color:#FFD700; }
+
+.upload-box {
+  background:var(--input-bg);
+  border-radius:12px;
+  padding:24px;
+  text-align:left;
+}
+
+label { font-weight:600; color:#FFD700; display:block; margin-bottom:6px; }
+input {
+  width:100%;
+  padding:12px;
+  border:none;
+  border-radius:8px;
+  margin-bottom:12px;
+  background:rgba(255,255,255,0.1);
+  color:#fff;
+}
+button.primary {
+  width:100%;
+  padding:14px;
+  margin-top:8px;
+  font-weight:700;
+  border:none;
+  border-radius:10px;
+  background:var(--accent);
+  color:#000DFF;
+  cursor:pointer;
+  transition:.3s;
+}
+button.primary:hover { background:#ffea70; }
+
+a.back {
+  color:var(--accent);
+  text-decoration:underline;
+  display:block;
+  margin-top:16px;
+}
+</style>
+</head>
+<body>
+<main class="card">
+  <h2 data-lang="title">Offline Payment Verification</h2>
+  <p class="lead" data-lang="subtitle">Upload your payment receipt or proof for manual verification.</p>
+  <div id="planDisplay"></div>
+
+  <div class="upload-box">
+    <label for="ref" data-lang="refLabel">Transaction Reference / Receipt Number</label>
+    <input type="text" id="ref" placeholder="Enter receipt number" data-lang="refPlaceholder" required>
+
+    <label for="proof" data-lang="proofLabel">Upload Proof of Payment</label>
+    <input type="file" id="proof" accept="image/*,.pdf" required>
+
+    <button class="primary" id="uploadBtn" data-lang="uploadBtn">Submit for Verification</button>
+  </div>
+
+  <a href="offline-payment.html" class="back" data-lang="back">Back</a>
+</main>
+
+<script>
+// 🌍 Languages
+const translations = {
+en:{title:"Offline Payment Verification",subtitle:"Upload your payment receipt or proof for manual verification.",refLabel:"Transaction Reference / Receipt Number",refPlaceholder:"Enter receipt number",proofLabel:"Upload Proof of Payment",uploadBtn:"Submit for Verification",back:"Back"},
+fr:{title:"Vérification de paiement hors ligne",subtitle:"Téléchargez votre reçu ou preuve de paiement pour vérification manuelle.",refLabel:"Numéro de transaction / reçu",refPlaceholder:"Entrez le numéro du reçu",proofLabel:"Télécharger la preuve de paiement",uploadBtn:"Soumettre pour vérification",back:"Retour"},
+zh:{title:"线下付款验证",subtitle:"上传您的付款收据或证明以进行人工验证。",refLabel:"交易/收据号",refPlaceholder:"输入收据号",proofLabel:"上传付款证明",uploadBtn:"提交验证",back:"返回"},
+ha:{title:"Tabbatar da Biyan Kuɗi Na Layi",subtitle:"Loda rasit ɗin biyan kuɗi don tantancewa da hannu.",refLabel:"Lambar Ma'amala/Resiti",refPlaceholder:"Shigar da lambar resiti",proofLabel:"Loda hujjar biyan kuɗi",uploadBtn:"Miƙa don Tantancewa",back:"Baya"},
+yo:{title:"Ìfọwọsi Ìsanwó Lórí Ayélujára",subtitle:"Ṣe àfikún ẹ̀rí ìsanwó rẹ fún ìfọwọsi àtẹ́lẹwọ́.",refLabel:"Nọ́mbà Ìfọwọ́ra/Ìwé Ìsanwó",refPlaceholder:"Tẹ nọ́mbà ìwé ìsanwó",proofLabel:"Ṣe àfikún ẹ̀rí ìsanwó",uploadBtn:"Firanṣẹ́ fún Ìfọwọsi",back:"Pada"},
+ig:{title:"Nyocha Ụgwọ Offline",subtitle:"Bulite risiti ma ọ bụ ihe akaebe maka nyocha n’aka mmadụ.",refLabel:"Nọmba azụmahịa/risiti",refPlaceholder:"Tinye nọmba risiti",proofLabel:"Bulite Ihe Nketa Ụgwọ",uploadBtn:"Zipụ maka Nyocha",back:"Laghachi"},
+sw:{title:"Uhakiki wa Malipo ya Nje ya Mtandao",subtitle:"Pakia risiti yako au ushahidi wa malipo kwa uthibitisho wa mikono.",refLabel:"Nambari ya Muamala / Risiti",refPlaceholder:"Ingiza nambari ya risiti",proofLabel:"Pakia Ushahidi wa Malipo",uploadBtn:"Tuma kwa Uhakiki",back:"Rudi"},
+ar:{title:"التحقق من الدفع دون اتصال",subtitle:"قم بتحميل إيصال الدفع أو إثبات الدفع للتحقق اليدوي.",refLabel:"رقم المعاملة / الإيصال",refPlaceholder:"أدخل رقم الإيصال",proofLabel:"تحميل إثبات الدفع",uploadBtn:"إرسال للتحقق",back:"رجوع"},
+es:{title:"Verificación de Pago Fuera de Línea",subtitle:"Sube tu recibo o comprobante de pago para verificación manual.",refLabel:"Número de transacción / recibo",refPlaceholder:"Ingrese número de recibo",proofLabel:"Subir comprobante de pago",uploadBtn:"Enviar para verificación",back:"Atrás"}
+};
+
+const userLang = localStorage.getItem("selectedLanguageCode") || "en";
+document.querySelectorAll("[data-lang]").forEach(el=>{
+  const key = el.getAttribute("data-lang");
+  if(translations[userLang] && translations[userLang][key]) el.textContent = translations[userLang][key];
+  if(el.placeholder && translations[userLang][key]) el.placeholder = translations[userLang][key];
+});
+
+// 🌍 Show plan
+const plan = localStorage.getItem("selectedOnlinePlan");
+document.getElementById("planDisplay").textContent = plan ? `Selected Plan: ${plan}` : "No plan selected.";
+
+// ✅ Upload verification
+document.getElementById("uploadBtn").addEventListener("click",()=>{
+  const ref = document.getElementById("ref").value.trim();
+  if(!ref){ alert("Please enter your receipt reference."); return; }
+  alert("Your proof has been submitted for manual review. You will be notified once verified.");
+  window.location.href="dashboard.html";
+});
+</script>
+</body>
+</html>

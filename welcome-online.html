@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title data-lang="title">Welcome Online - StudyBolt</title>
+<style>
+:root {
+  --bg1:#6B73FF; --bg2:#000DFF; --card:#1e1e2f; --accent:#FFD700;
+  --control-height:48px;
+  --feature-color:#FFD700;
+}
+*{box-sizing:border-box;}
+body {
+  margin:0; font-family:"Poppins",sans-serif; background:linear-gradient(135deg,var(--bg1),var(--bg2));
+  color:#fff; min-height:100vh; display:flex; align-items:center; justify-content:center; padding:24px;
+}
+.card { 
+  width:100%; max-width:720px; background:var(--card); border-radius:18px; padding:36px; box-shadow:0 12px 60px rgba(0,0,0,0.6); 
+  text-align:center; transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+.card:hover { transform: translateY(-5px); box-shadow:0 20px 80px rgba(0,0,0,0.7);}
+h1 { color:var(--accent); margin-bottom:6px; font-size:28px; }
+h2 { color:#fff; font-size:20px; margin-bottom:24px; font-weight:400; }
+.features { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:28px; }
+.feature { background:rgba(255,255,255,0.05); padding:16px; border-radius:12px; display:flex; align-items:center; gap:12px; }
+.feature-icon { font-size:24px; color:var(--feature-color); }
+button.primary { background:var(--accent); color:#000DFF; border:none; padding:14px 28px; border-radius:12px; cursor:pointer; font-weight:700; font-size:16px; transition:0.3s; }
+button.primary:hover { background:#ffea70; }
+.studybolt-logo { font-weight:700; font-size:28px; color:var(--accent); margin-bottom:12px; display:block; }
+img.hero { max-width:200px; margin-bottom:20px; border-radius:12px; }
+@media(max-width:600px){ .features{grid-template-columns:1fr;} }
+</style>
+</head>
+<body>
+<main class="card">
+  <span class="studybolt-logo">StudyBolt</span>
+  <img src="https://via.placeholder.com/200x120.png?text=StudyBolt+Hero" alt="StudyBolt illustration" class="hero">
+  <h1 data-lang="title">Welcome Online!</h1>
+  <h2 data-lang="subtitle">Access all courses, track goals, and interact with AI freely.</h2>
+
+  <div class="features">
+    <div class="feature"><span class="feature-icon">📚</span><span data-lang="feature_courses">Access Courses</span></div>
+    <div class="feature"><span class="feature-icon">🎯</span><span data-lang="feature_goals">Track Goals</span></div>
+    <div class="feature"><span class="feature-icon">🤖</span><span data-lang="feature_ai">Ask AI Anything</span></div>
+    <div class="feature"><span class="feature-icon">🧩</span><span data-lang="feature_personalized">Personalized Learning</span></div>
+  </div>
+
+  <button class="primary" id="continueBtn" data-lang="continue">Continue</button>
+</main>
+
+<script>
+// 🌍 Translations
+const translations = {
+en:{title:"Welcome Online!", subtitle:"Access all courses, track goals, and interact with AI freely.", continue:"Continue", feature_courses:"Access Courses", feature_goals:"Track Goals", feature_ai:"Ask AI Anything", feature_personalized:"Personalized Learning"},
+fr:{title:"Bienvenue en ligne !", subtitle:"Accédez à tous les cours, suivez vos objectifs et interagissez avec l'IA librement.", continue:"Continuer", feature_courses:"Accéder aux cours", feature_goals:"Suivre les objectifs", feature_ai:"Demander à l'IA", feature_personalized:"Apprentissage personnalisé"},
+zh:{title:"在线欢迎！", subtitle:"访问所有课程，跟踪目标，并自由与 AI 互动。", continue:"继续", feature_courses:"访问课程", feature_goals:"跟踪目标", feature_ai:"向 AI 提问", feature_personalized:"个性化学习"},
+es:{title:"¡Bienvenido en línea!", subtitle:"Accede a todos los cursos, realiza un seguimiento de tus objetivos e interactúa con la IA libremente.", continue:"Continuar", feature_courses:"Acceder a cursos", feature_goals:"Seguir objetivos", feature_ai:"Preguntar a la IA", feature_personalized:"Aprendizaje personalizado"},
+ar:{title:"مرحبًا عبر الإنترنت!", subtitle:"قم بالوصول إلى جميع الدورات، تتبع أهدافك، وتفاعل مع الذكاء الاصطناعي بحرية.", continue:"استمر", feature_courses:"الوصول إلى الدورات", feature_goals:"تتبع الأهداف", feature_ai:"اسأل الذكاء الاصطناعي", feature_personalized:"تعلم شخصي"},
+de:{title:"Willkommen online!", subtitle:"Greifen Sie auf alle Kurse zu, verfolgen Sie Ziele und interagieren Sie frei mit der KI.", continue:"Weiter", feature_courses:"Kurse zugreifen", feature_goals:"Ziele verfolgen", feature_ai:"KI fragen", feature_personalized:"Personalisierte Lernpfade"},
+pt:{title:"Bem-vindo online!", subtitle:"Acesse todos os cursos, acompanhe metas e interaja com a IA livremente.", continue:"Continuar", feature_courses:"Acessar cursos", feature_goals:"Acompanhar metas", feature_ai:"Perguntar à IA", feature_personalized:"Aprendizagem personalizada"},
+ru:{title:"Добро пожаловать онлайн!", subtitle:"Получайте доступ ко всем курсам, отслеживайте цели и свободно взаимодействуйте с ИИ.", continue:"Продолжить", feature_courses:"Доступ к курсам", feature_goals:"Отслеживание целей", feature_ai:"Спросить ИИ", feature_personalized:"Персонализированное обучение"},
+hi:{title:"ऑनलाइन स्वागत है!", subtitle:"सभी पाठ्यक्रमों तक पहुँचें, लक्ष्य ट्रैक करें और AI के साथ स्वतंत्र रूप से इंटरैक्ट करें।", continue:"जारी रखें", feature_courses:"कोर्स तक पहुँचें", feature_goals:"लक्ष्य ट्रैक करें", feature_ai:"AI से पूछें", feature_personalized:"व्यक्तिगत सीखना"},
+ja:{title:"オンラインへようこそ！", subtitle:"すべてのコースにアクセスし、目標を追跡し、AIと自由にやり取りできます。", continue:"続行", feature_courses:"コースにアクセス", feature_goals:"目標を追跡", feature_ai:"AIに質問", feature_personalized:"パーソナライズ学習"},
+sw:{title:"Karibu mtandaoni!", subtitle:"Fikia kozi zote, fuatilia malengo, na uingiliane na AI kwa uhuru.", continue:"Endelea", feature_courses:"Fikia Kozi", feature_goals:"Fuatilia Malengo", feature_ai:"Uliza AI", feature_personalized:"Kujifunza Kimaendeleo"},
+ha:{title:"Maraba Online!", subtitle:"Samun damar duk kwasa-kwasai, bi diddigin manufofi, kuma yi hulɗa da AI cikin 'yanci.", continue:"Ci gaba", feature_courses:"Samun Kwasa-kwasai", feature_goals:"Bi Manufofi", feature_ai:"Tambayi AI", feature_personalized:"Koyo Na Musamman"},
+yo:{title:"Kaabo Lori Ayelujara!", subtitle:"Gba gbogbo awọn ẹkọ, tọpa awọn ibi-afẹde, ki o ba AI sọrọ ni ominira.", continue:"Tesiwaju", feature_courses:"Gba Awọn Ẹkọ", feature_goals:"Tọpa Awọn Ibi-afẹde", feature_ai:"Beere AI", feature_personalized:"Ẹkọ Ti ara ẹni"},
+ig:{title:"Nnọọ n'ịntanetị!", subtitle:"Nweta niile ọmụmụ, soro ebumnuche, ma kwurịta okwu na AI n'efu.", continue:"Gaa n'ihu", feature_courses:"Nweta Nkuzi", feature_goals:"Soro Ebumnuche", feature_ai:"Jụọ AI", feature_personalized:"Mmụta nke Onye Ọbụla"},
+tr:{title:"Çevrimiçi Hoşgeldiniz!", subtitle:"Tüm kurslara erişin, hedefleri takip edin ve AI ile özgürce etkileşime geçin.", continue:"Devam", feature_courses:"Kursa Erişim", feature_goals:"Hedefleri Takip", feature_ai:"AI'ya Sor", feature_personalized:"Kişiselleştirilmiş Öğrenme"},
+ko:{title:"온라인 환영합니다!", subtitle:"모든 과정을 이용하고 목표를 추적하며 AI와 자유롭게 상호작용하세요.", continue:"계속", feature_courses:"강좌 접근", feature_goals:"목표 추적", feature_ai:"AI에게 질문", feature_personalized:"맞춤형 학습"}
+};
+
+// 🌎 Apply translations based on user preference
+const userLang = localStorage.getItem("selectedLanguageCode") || "en";
+function applyTranslations(){
+  document.querySelectorAll("[data-lang]").forEach(el=>{
+    const key = el.getAttribute("data-lang");
+    if(translations[userLang] && translations[userLang][key]) el.textContent = translations[userLang][key];
+  });
+}
+applyTranslations();
+
+// Continue button action
+document.getElementById("continueBtn").addEventListener("click", ()=>{
+  // Replace with actual next page
+  window.location.href = "online-permission.html";
+});
+</script>
+</body>
+</html>

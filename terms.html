@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title data-lang="title">StudyBolt — Terms & Policies</title>
+<style>
+:root {
+  --bg1:#6B73FF;
+  --bg2:#000DFF;
+  --card:#1e1e2f;
+  --accent:#FFD700;
+  --text:#e6e6f0;
+}
+* { box-sizing:border-box; margin:0; padding:0; }
+body {
+  font-family:"Poppins",sans-serif;
+  background:linear-gradient(135deg,var(--bg1),var(--bg2));
+  color:var(--text);
+  min-height:100vh;
+  display:flex;
+  align-items:flex-start;
+  justify-content:center;
+  padding:50px 16px;
+}
+main.card {
+  width:100%;
+  max-width:900px;
+  background:var(--card);
+  border-radius:16px;
+  box-shadow:0 14px 45px rgba(0,0,0,0.5);
+  padding:50px;
+  animation:fadeIn 0.6s ease-in-out;
+}
+@keyframes fadeIn { from {opacity:0; transform:translateY(20px);} to {opacity:1; transform:translateY(0);} }
+h1 {
+  text-align:center;
+  color:var(--accent);
+  font-size:2rem;
+  margin-bottom:12px;
+}
+p.lead {
+  text-align:center;
+  margin-bottom:40px;
+  font-size:1rem;
+  color:#d1d1e0;
+}
+.section {
+  margin-bottom:36px;
+}
+.section h2 {
+  color:var(--accent);
+  font-size:1.2rem;
+  margin-bottom:10px;
+  border-left:4px solid var(--accent);
+  padding-left:10px;
+}
+.section p, .section ul li {
+  line-height:1.7;
+  font-size:15px;
+}
+ul { margin-left:24px; margin-top:6px; }
+a { color:var(--accent); text-decoration:underline; }
+.footer-note {
+  text-align:center;
+  font-size:13px;
+  color:#aaa;
+  margin-top:40px;
+}
+.back-btn {
+  display:inline-block;
+  background:var(--accent);
+  color:#000DFF;
+  font-weight:700;
+  text-align:center;
+  padding:12px 24px;
+  border-radius:10px;
+  text-decoration:none;
+  transition:0.3s;
+  margin-top:24px;
+}
+.back-btn:hover { background:#ffe66d; color:#000; }
+.button-wrap {
+  text-align:center;
+}
+@media(max-width:700px){
+  main.card { padding:30px 20px; }
+  h1 { font-size:1.6rem; }
+}
+</style>
+</head>
+<body>
+<main class="card">
+  <h1 data-lang="title">StudyBolt Terms and Policies</h1>
+  <p class="lead" data-lang="intro">Welcome to StudyBolt. These Terms and Policies govern your use of our platform and services.</p>
+
+  <div class="section">
+    <h2 data-lang="section1">1. Mission</h2>
+    <p data-lang="mission">StudyBolt empowers students to learn through understanding, not memorization.</p>
+  </div>
+
+  <div class="section">
+    <h2 data-lang="section2">2. User Responsibilities</h2>
+    <ul>
+      <li data-lang="r1">Provide accurate information during registration.</li>
+      <li data-lang="r2">Keep login credentials confidential.</li>
+      <li data-lang="r3">Respect others and use StudyBolt ethically.</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <h2 data-lang="section3">3. Privacy & Data</h2>
+    <p data-lang="privacy">We collect only necessary data and never sell it. Contact <a href="mailto:support@studybolt.ai">support@studybolt.ai</a> to manage your information.</p>
+  </div>
+
+  <div class="section">
+    <h2 data-lang="section4">4. Security</h2>
+    <p data-lang="security">StudyBolt uses OTP verification and encryption to protect your data at all times.</p>
+  </div>
+
+  <div class="section">
+    <h2 data-lang="section5">5. Subscription & Payment</h2>
+    <p data-lang="subscription">All payments are processed securely. Subscriptions renew automatically unless cancelled in settings.</p>
+  </div>
+
+  <div class="section">
+    <h2 data-lang="section6">6. Contact</h2>
+    <p data-lang="contact">For legal or policy-related questions, please email <a href="mailto:legal@studybolt.ai">legal@studybolt.ai</a>.</p>
+  </div>
+
+  <div class="footer-note" data-lang="footer">© 2025 StudyBolt. Empowering Understanding, Not Cramming.</div>
+  <div class="button-wrap">
+    <a href="login.html" class="back-btn" data-lang="back">Back to login</a>
+  </div>
+</main>
+
+<script>
+// 🌐 Translations
+const translations = {
+en:{title:"StudyBolt Terms and Policies",intro:"Welcome to StudyBolt. These Terms and Policies govern your use of our platform and services.",section1:"1. Mission",mission:"StudyBolt empowers students to learn through understanding, not memorization.",section2:"2. User Responsibilities",r1:"Provide accurate information during registration.",r2:"Keep login credentials confidential.",r3:"Respect others and use StudyBolt ethically.",section3:"3. Privacy & Data",privacy:"We collect only necessary data and never sell it. Contact support@studybolt.ai to manage your information.",section4:"4. Security",security:"StudyBolt uses OTP verification and encryption to protect your data at all times.",section5:"5. Subscription & Payment",subscription:"All payments are processed securely. Subscriptions renew automatically unless cancelled in settings.",section6:"6. Contact",contact:"For legal or policy-related questions, please email legal@studybolt.ai.",footer:"© 2025 StudyBolt. Empowering Understanding, Not Cramming.",back:"Back to login"},
+fr:{title:"Conditions et Politiques StudyBolt",intro:"Bienvenue sur StudyBolt. Ces conditions régissent l'utilisation de nos services.",section1:"1. Mission",mission:"StudyBolt aide les étudiants à apprendre par la compréhension, pas la mémorisation.",section2:"2. Responsabilités",r1:"Fournir des informations exactes lors de l'inscription.",r2:"Garder vos identifiants confidentiels.",r3:"Respecter les autres et utiliser StudyBolt de manière éthique.",section3:"3. Confidentialité & Données",privacy:"Nous collectons uniquement les données nécessaires et ne les vendons jamais. Contactez support@studybolt.ai pour toute demande.",section4:"4. Sécurité",security:"StudyBolt utilise la vérification OTP et le cryptage pour protéger vos données.",section5:"5. Abonnement & Paiement",subscription:"Les paiements sont sécurisés et les abonnements se renouvellent automatiquement sauf annulation.",section6:"6. Contact",contact:"Pour toute question, contactez legal@studybolt.ai.",footer:"© 2025 StudyBolt. Comprendre, pas mémoriser.",back:"Retour à la connexion"},
+zh:{title:"StudyBolt 条款与政策",intro:"欢迎使用 StudyBolt。本条款和政策规范您对平台的使用。",section1:"1. 使命",mission:"StudyBolt 帮助学生通过理解而不是死记硬背来学习。",section2:"2. 用户责任",r1:"注册时提供准确的信息。",r2:"妥善保管登录凭证。",r3:"尊重他人并合理使用 StudyBolt。",section3:"3. 隐私与数据",privacy:"我们仅收集必要的数据且绝不出售。请联系 support@studybolt.ai 管理信息。",section4:"4. 安全",security:"StudyBolt 使用 OTP 验证和加密保护您的数据。",section5:"5. 订阅与付款",subscription:"所有付款均通过安全方式处理，订阅会自动续订除非取消。",section6:"6. 联系",contact:"如有疑问，请发送邮件至 legal@studybolt.ai。",footer:"© 2025 StudyBolt. 通过理解学习，而非死记硬背。",back:"返回登录"},
+ar:{title:"شروط وسياسات StudyBolt",intro:"مرحبًا بك في StudyBolt. تنظم هذه الشروط استخدامك للمنصة والخدمات.",section1:"1. المهمة",mission:"تساعد StudyBolt الطلاب على التعلم من خلال الفهم وليس الحفظ.",section2:"2. مسؤوليات المستخدم",r1:"تقديم معلومات دقيقة أثناء التسجيل.",r2:"الحفاظ على سرية بيانات الدخول.",r3:"احترام الآخرين واستخدام المنصة بأخلاقية.",section3:"3. الخصوصية والبيانات",privacy:"نحن نجمع البيانات الضرورية فقط ولا نبيعها أبدًا.",section4:"4. الأمان",security:"تستخدم StudyBolt التحقق OTP والتشفير لحماية بياناتك.",section5:"5. الاشتراك والدفع",subscription:"المدفوعات آمنة ويتم التجديد تلقائيًا ما لم يتم الإلغاء.",section6:"6. الاتصال",contact:"للاستفسارات: legal@studybolt.ai",footer:"© 2025 StudyBolt. التعلم من خلال الفهم.",back:"العودة إلى تسجيل الدخول"}
+};
+
+// 🌍 Apply translation
+const userLang = localStorage.getItem("selectedLanguageCode") || "en";
+if(translations[userLang]){
+  document.querySelectorAll("[data-lang]").forEach(el=>{
+    const key=el.getAttribute("data-lang");
+    if(translations[userLang][key]) el.textContent=translations[userLang][key];
+  });
+}
+</script>
+</body>
+</html>

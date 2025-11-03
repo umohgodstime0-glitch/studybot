@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1.0" />
+<title data-lang="title">StudyBolt | Offline Subscription</title>
+<style>
+:root {
+  --bg1:#6B73FF; --bg2:#000DFF; --card:#1e1e2f; --accent:#FFD700;
+  --control-height:48px; --input-bg:rgba(255,255,255,0.08); --input-focus:rgba(255,215,0,0.12);
+}
+*{box-sizing:border-box;}
+body {
+  margin:0; font-family:'Poppins',sans-serif;
+  background: linear-gradient(135deg,var(--bg1),var(--bg2));
+  color:#fff; min-height:100vh; display:flex; align-items:center; justify-content:center; padding:24px;
+}
+.card { width:100%; max-width:900px; background:var(--card); border-radius:14px; padding:36px; box-shadow:0 12px 40px rgba(0,0,0,0.45); }
+h2 { color:var(--accent); text-align:center; margin-bottom:12px; }
+p.lead { text-align:center; color:#d9d9e6; margin-bottom:24px; }
+.plan-container { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:20px; }
+.plan-card { background:rgba(255,255,255,0.08); padding:24px; border-radius:12px; text-align:center; transition:0.3s; cursor:pointer; }
+.plan-card:hover { background:rgba(255,215,0,0.15); }
+.plan-title { font-size:18px; font-weight:700; margin-bottom:8px; }
+.plan-price { font-size:24px; font-weight:800; margin-bottom:12px; }
+.plan-duration { font-size:14px; margin-bottom:16px; }
+.plan-btn { background:var(--accent); color:#000DFF; border:none; padding:10px 16px; border-radius:10px; font-weight:700; cursor:pointer; transition:0.3s; }
+.plan-btn:hover { background:#ffea70; }
+a.back { color:var(--accent); text-decoration:underline; display:block; text-align:center; margin-top:20px; }
+a.back:hover { color:#fff; }
+</style>
+</head>
+<body>
+
+<main class="card">
+  <h2 data-lang="title">Offline Subscription Plans</h2>
+  <p class="lead" data-lang="subtitle">Select your institution type to see subscription pricing and duration options.</p>
+
+  <div class="plan-container">
+    <div class="plan-card" data-plan="highSchool">
+      <div class="plan-title" data-lang="highSchoolTitle">High School</div>
+      <div class="plan-price" data-lang="highSchoolPrice">$120</div>
+      <div class="plan-duration" data-lang="highSchoolDuration">3 months</div>
+      <button class="plan-btn" data-lang="subscribe">Subscribe</button>
+    </div>
+    <div class="plan-card" data-plan="college">
+      <div class="plan-title" data-lang="collegeTitle">College</div>
+      <div class="plan-price" data-lang="collegePrice">$200</div>
+      <div class="plan-duration" data-lang="collegeDuration">3 months</div>
+      <button class="plan-btn" data-lang="subscribe">Subscribe</button>
+    </div>
+    <div class="plan-card" data-plan="university">
+      <div class="plan-title" data-lang="universityTitle">University</div>
+      <div class="plan-price" data-lang="universityPrice">$350</div>
+      <div class="plan-duration" data-lang="universityDuration">3 months</div>
+      <button class="plan-btn" data-lang="subscribe">Subscribe</button>
+    </div>
+    <div class="plan-card" data-plan="trainingCenter">
+      <div class="plan-title" data-lang="trainingTitle">Training Center</div>
+      <div class="plan-price" data-lang="trainingPrice">$150</div>
+      <div class="plan-duration" data-lang="trainingDuration">3 months</div>
+      <button class="plan-btn" data-lang="subscribe">Subscribe</button>
+    </div>
+    <div class="plan-card" data-plan="researchInstitute">
+      <div class="plan-title" data-lang="researchTitle">Research Institute</div>
+      <div class="plan-price" data-lang="researchPrice">$500</div>
+      <div class="plan-duration" data-lang="researchDuration">3 months</div>
+      <button class="plan-btn" data-lang="subscribe">Subscribe</button>
+    </div>
+    <div class="plan-card" data-plan="corporateTraining">
+      <div class="plan-title" data-lang="corporateTitle">Corporate Training</div>
+      <div class="plan-price" data-lang="corporatePrice">$400</div>
+      <div class="plan-duration" data-lang="corporateDuration">3 months</div>
+      <button class="plan-btn" data-lang="subscribe">Subscribe</button>
+    </div>
+  </div>
+
+  <a href="offline-permision.html" class="back" data-lang="back">Back</a>
+</main>
+
+<script>
+// 🌐 Multi-language translations
+const translations = {
+en:{title:"Offline Subscription Plans", subtitle:"Select your institution type to see subscription pricing and duration options.",
+    highSchoolTitle:"High School", highSchoolPrice:"$120", highSchoolDuration:"3 months",
+    collegeTitle:"College", collegePrice:"$200", collegeDuration:"3 months",
+    universityTitle:"University", universityPrice:"$350", universityDuration:"3 months",
+    trainingTitle:"Training Center", trainingPrice:"$150", trainingDuration:"3 months",
+    researchTitle:"Research Institute", researchPrice:"$500", researchDuration:"3 months",
+    corporateTitle:"Corporate Training", corporatePrice:"$400", corporateDuration:"3 months",
+    subscribe:"Subscribe", back:"Back"},
+zh:{title:"离线订阅计划", subtitle:"选择您的机构类型以查看订阅价格和期限。",
+    highSchoolTitle:"高中", highSchoolPrice:"$120", highSchoolDuration:"3个月",
+    collegeTitle:"学院", collegePrice:"$200", collegeDuration:"3个月",
+    universityTitle:"大学", universityPrice:"$350", universityDuration:"3个月",
+    trainingTitle:"培训中心", trainingPrice:"$150", trainingDuration:"3个月",
+    researchTitle:"研究机构", researchPrice:"$500", researchDuration:"3个月",
+    corporateTitle:"企业培训", corporatePrice:"$400", corporateDuration:"3个月",
+    subscribe:"订阅", back:"返回"},
+fr:{title:"Plans d'abonnement hors ligne", subtitle:"Sélectionnez le type d'établissement pour voir les prix et la durée de l'abonnement.",
+    highSchoolTitle:"Lycée", highSchoolPrice:"120$", highSchoolDuration:"3 mois",
+    collegeTitle:"Collège", collegePrice:"200$", collegeDuration:"3 mois",
+    universityTitle:"Université", universityPrice:"350$", universityDuration:"3 mois",
+    trainingTitle:"Centre de formation", trainingPrice:"150$", trainingDuration:"3 mois",
+    researchTitle:"Institut de recherche", researchPrice:"500$", researchDuration:"3 mois",
+    corporateTitle:"Formation d'entreprise", corporatePrice:"400$", corporateDuration:"3 mois",
+    subscribe:"S'abonner", back:"Retour"},
+ha:{title:"Shirin Biyan Kuɗi Na Waje", subtitle:"Zaɓi nau'in cibiyar ku don ganin farashi da tsawon lokacin biyan kuɗi.",
+    highSchoolTitle:"Makarantar Sakandare", highSchoolPrice:"$120", highSchoolDuration:"Watanni 3",
+    collegeTitle:"Kwaleji", collegePrice:"$200", collegeDuration:"Watanni 3",
+    universityTitle:"Jami'a", universityPrice:"$350", universityDuration:"Watanni 3",
+    trainingTitle:"Cibiyar Horarwa", trainingPrice:"$150", trainingDuration:"Watanni 3",
+    researchTitle:"Cibiyar Bincike", researchPrice:"$500", researchDuration:"Watanni 3",
+    corporateTitle:"Horon Kamfani", corporatePrice:"$400", corporateDuration:"Watanni 3",
+    subscribe:"Yi Biyan Kuɗi", back:"Baya"},
+yo:{title:"Ètò Ìforúkọsílẹ Lákọ̀ọ́ọ̀fíìn", subtitle:"Yan iru ile-ẹkọ rẹ lati wo idiyele ati akoko ìforúkọsílẹ.",
+    highSchoolTitle:"Ile-ẹkọ giga", highSchoolPrice:"$120", highSchoolDuration:"Oṣù 3",
+    collegeTitle:"Kọlẹẹjì", collegePrice:"$200", collegeDuration:"Oṣù 3",
+    universityTitle:"Yunifásitì", universityPrice:"$350", universityDuration:"Oṣù 3",
+    trainingTitle:"Ilé Ẹ̀kọ́ Ikẹ́kọ̀", trainingPrice:"$150", trainingDuration:"Oṣù 3",
+    researchTitle:"Ilé Ìwádìí", researchPrice:"$500", researchDuration:"Oṣù 3",
+    corporateTitle:"Ikẹ́kọ̀ Ilé-iṣẹ́", corporatePrice:"$400", corporateDuration:"Oṣù 3",
+    subscribe:"Forúkọsílẹ", back:"Pada"},
+ig:{title:"Ụdị Ndebanye Na Offline", subtitle:"Họrọ ụdị ụlọ akwụkwọ gị iji hụ ọnụahịa na oge ndebanye aha.",
+    highSchoolTitle:"Ụlọ Akwụkwọ Sekọndrị", highSchoolPrice:"$120", highSchoolDuration:"Ọnwa 3",
+    collegeTitle:"Kọleji", collegePrice:"$200", collegeDuration:"Ọnwa 3",
+    universityTitle:"Mahadum", universityPrice:"$350", universityDuration:"Ọnwa 3",
+    trainingTitle:"Ụlọ Ọzụzụ", trainingPrice:"$150", trainingDuration:"Ọnwa 3",
+    researchTitle:"Ụlọ Ọrụ Nnyocha", researchPrice:"$500", researchDuration:"Ọnwa 3",
+    corporateTitle:"Ọzụzụ Ọrụ", corporatePrice:"$400", corporateDuration:"Ọnwa 3",
+    subscribe:"Debanye", back:"Laghachi"},
+sw:{title:"Mpango wa Usajili Nje", subtitle:"Chagua aina ya taasisi yako kuona bei na muda wa usajili.",
+    highSchoolTitle:"Shule ya Upili", highSchoolPrice:"$120", highSchoolDuration:"Miezi 3",
+    collegeTitle:"Chuo", collegePrice:"$200", collegeDuration:"Miezi 3",
+    universityTitle:"Chuo Kikuu", universityPrice:"$350", universityDuration:"Miezi 3",
+    trainingTitle:"Kituo cha Mafunzo", trainingPrice:"$150", trainingDuration:"Miezi 3",
+    researchTitle:"Taasisi ya Utafiti", researchPrice:"$500", researchDuration:"Miezi 3",
+    corporateTitle:"Mafunzo ya Kampuni", corporatePrice:"$400", corporateDuration:"Miezi 3",
+    subscribe:"Jiunge", back:"Rudi"},
+ar:{title:"خطط الاشتراك دون اتصال", subtitle:"اختر نوع المؤسسة لرؤية الأسعار وفترة الاشتراك.",
+    highSchoolTitle:"المدرسة الثانوية", highSchoolPrice:"$120", highSchoolDuration:"3 أشهر",
+    collegeTitle:"الكلية", collegePrice:"$200", collegeDuration:"3 أشهر",
+    universityTitle:"الجامعة", universityPrice:"$350", universityDuration:"3 أشهر",
+    trainingTitle:"مركز تدريب", trainingPrice:"$150", trainingDuration:"3 أشهر",
+    researchTitle:"معهد أبحاث", researchPrice:"$500", researchDuration:"3 أشهر",
+    corporateTitle:"تدريب الشركات", corporatePrice:"$400", corporateDuration:"3 أشهر",
+    subscribe:"اشترك", back:"رجوع"},
+es:{title:"Planes de Suscripción Offline", subtitle:"Seleccione el tipo de institución para ver los precios y la duración de la suscripción.",
+    highSchoolTitle:"Escuela Secundaria", highSchoolPrice:"$120", highSchoolDuration:"3 meses",
+    collegeTitle:"Colegio", collegePrice:"$200", collegeDuration:"3 meses",
+    universityTitle:"Universidad", universityPrice:"$350", universityDuration:"3 meses",
+    trainingTitle:"Centro de Capacitación", trainingPrice:"$150", trainingDuration:"3 meses",
+    researchTitle:"Instituto de Investigación", researchPrice:"$500", researchDuration:"3 meses",
+    corporateTitle:"Capacitación Corporativa", corporatePrice:"$400", corporateDuration:"3 meses",
+    subscribe:"Suscribirse", back:"Atrás"}
+};
+
+// Apply selected language
+const userLang = localStorage.getItem("selectedLanguageCode") || "en";
+document.querySelectorAll("[data-lang]").forEach(el=>{
+  const key = el.getAttribute("data-lang");
+  if(translations[userLang] && translations[userLang][key]) el.textContent = translations[userLang][key];
+});
+
+// Subscription button
+document.querySelectorAll(".plan-btn").forEach(btn=>{
+  btn.addEventListener("click", e=>{
+    const plan = e.target.closest(".plan-card").dataset.plan;
+    localStorage.setItem("selectedOfflinePlan", plan);
+    window.location.href = "offline-payment.html"; // redirect to offline payment
+  });
+});
+</script>
+
+</body>
+</html>

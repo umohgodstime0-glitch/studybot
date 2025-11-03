@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Intro Study - StudyBolt AI</title>
+<style>
+  body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #6B73FF, #000DFF);
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+  }
+  .container {
+    max-width: 700px;
+    width: 95%;
+    background: #1e1e2f;
+    padding: 50px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+  }
+  h1 { font-size: 28px; margin-bottom: 20px; }
+  p { font-size: 18px; margin-bottom: 20px; }
+  #example-box {
+    background: #2c2c3c;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 30px;
+  }
+  button {
+    padding: 12px 25px;
+    font-size: 16px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    background-color: #FFD700;
+    color: #000;
+    transition: 0.3s;
+  }
+  button:hover { background-color: #FFC107; }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1 id="intro-title">Intro to StudyBolt AI</h1>
+  <p id="intro-text">This is how StudyBolt helps you understand, not just memorize:</p>
+  <div id="example-box">
+    <p id="question"><strong>Question:</strong> What is the capital of France?</p>
+    <p id="explanation"><strong>Explanation:</strong> France’s capital is Paris. Remember it as a major cultural and political center, not just a fact.</p>
+  </div>
+  <a href="signup.html">
+  <button id="next-btn">Go to signup page</button>
+  </a>
+</div>
+
+<script>
+const translations = {
+  en: {
+    title: "Intro to StudyBolt AI",
+    text: "This is how StudyBolt helps you understand, not just memorize:",
+    question: "What is the capital of France?",
+    explanation: "France’s capital is Paris. Remember it as a major cultural and political center, not just a fact.",
+    button: "Go to sign up page"
+  },
+  fr: {
+    title: "Introduction à StudyBolt AI",
+    text: "Voici comment StudyBolt vous aide à comprendre, pas seulement à mémoriser :",
+    question: "Quelle est la capitale de la France ?",
+    explanation: "La capitale de la France est Paris. Rappelez-vous qu’il s’agit d’un centre culturel et politique majeur, pas seulement d’un fait.",
+    button: "aller a la page d inscription"
+  },
+  es: {
+    title: "Introducción a StudyBolt AI",
+    text: "Así es como StudyBolt te ayuda a comprender, no solo a memorizar:",
+    question: "¿Cuál es la capital de Francia?",
+    explanation: "La capital de Francia es París. Recuérdalo como un importante centro cultural y político, no solo un dato.",
+    button: "Ir al panel"
+  },
+  de: {
+    title: "Einführung in StudyBolt AI",
+    text: "So hilft dir StudyBolt, zu verstehen statt nur auswendig zu lernen:",
+    question: "Was ist die Hauptstadt von Frankreich?",
+    explanation: "Die Hauptstadt von Frankreich ist Paris. Merke sie dir als wichtiges kulturelles und politisches Zentrum, nicht nur als Tatsache.",
+    button: "Zum Dashboard"
+  },
+  zh: {
+    title: "StudyBolt AI 简介",
+    text: "这就是 StudyBolt 帮助你理解而不仅仅是死记硬背的方式：",
+    question: "法国的首都是哪里？",
+    explanation: "法国的首都是巴黎。记住它是一个重要的文化和政治中心，而不仅仅是一个事实。",
+    button: "进入仪表板"
+  },
+  ar: {
+    title: "مقدمة في StudyBolt AI",
+    text: "هكذا يساعدك StudyBolt على الفهم وليس الحفظ فقط:",
+    question: "ما هي عاصمة فرنسا؟",
+    explanation: "عاصمة فرنسا هي باريس. تذكرها كمركز ثقافي وسياسي رئيسي، وليس مجرد حقيقة.",
+    button: "اذهب إلى لوحة التحكم"
+  },
+  yo: {
+    title: "Ìfihàn sí StudyBolt AI",
+    text: "Bí StudyBolt ṣe ń ràn ẹ́ lọ́wọ́ láti lóye, kì í ṣe láti kọ́ ní ìrántí nìkan:",
+    question: "Kí ni olú-ìlú Faranse?",
+    explanation: "Olú-ìlú Faranse ni Paris. Rántí rẹ̀ gẹ́gẹ́ bí ààrin àṣà àti ìṣèlú pàtàkì, kì í ṣe òtítọ́ nìkan.",
+    button: "Lọ sí Dasibodu"
+  },
+  ig: {
+    title: "Mmalite StudyBolt AI",
+    text: "Otu StudyBolt si enyere gị aka ịghọta, ọ bụghị naanị icheta:",
+    question: "Kedu isi obodo France?",
+    explanation: "Isi obodo France bụ Paris. Cheta ya dị ka ebe ọdịbendị na ọchịchị, ọ bụghị naanị eziokwu.",
+    button: "Gaa na Dashboard"
+  },
+  ha: {
+    title: "Gabatarwa ga StudyBolt AI",
+    text: "Ga yadda StudyBolt ke taimaka maka fahimta, ba kawai haddacewa ba:",
+    question: "Menene babban birnin Faransa?",
+    explanation: "Babban birnin Faransa shi ne Paris. Ka tuna da shi a matsayin cibiyar al'adu da siyasa, ba kawai gaskiya ba.",
+    button: "Je zuwa Dashboard"
+  },
+  hi: {
+    title: "StudyBolt AI का परिचय",
+    text: "यह है कैसे StudyBolt आपको समझने में मदद करता है, केवल याद करने में नहीं:",
+    question: "फ्रांस की राजधानी क्या है?",
+    explanation: "फ्रांस की राजधानी पेरिस है। इसे एक प्रमुख सांस्कृतिक और राजनीतिक केंद्र के रूप में याद रखें, केवल एक तथ्य नहीं।",
+    button: "डैशबोर्ड पर जाएं"
+  },
+  pt: {
+    title: "Introdução ao StudyBolt AI",
+    text: "Veja como o StudyBolt ajuda você a entender, não apenas a memorizar:",
+    question: "Qual é a capital da França?",
+    explanation: "A capital da França é Paris. Lembre-se dela como um importante centro cultural e político, não apenas um fato.",
+    button: "Ir para o Painel"
+  },
+  ru: {
+    title: "Введение в StudyBolt AI",
+    text: "Так StudyBolt помогает вам понимать, а не просто запоминать:",
+    question: "Какая столица Франции?",
+    explanation: "Столица Франции — Париж. Помните, это важный культурный и политический центр, а не просто факт.",
+    button: "Перейти к панели"
+  },
+  ja: {
+    title: "StudyBolt AI イントロ",
+    text: "StudyBolt は単なる暗記ではなく、理解を助けます：",
+    question: "フランスの首都はどこですか？",
+    explanation: "フランスの首都はパリです。単なる事実としてではなく、文化的・政治的中心として覚えましょう。",
+    button: "ダッシュボードへ"
+  },
+  ko: {
+    title: "StudyBolt AI 소개",
+    text: "StudyBolt은 단순한 암기가 아니라 이해를 돕습니다:",
+    question: "프랑스의 수도는 어디입니까?",
+    explanation: "프랑스의 수도는 파리입니다. 단순한 사실이 아니라 문화적·정치적 중심지로 기억하세요.",
+    button: "대시보드로 이동"
+  }
+};
+
+const selectedLang = localStorage.getItem('selectedLanguageCode') || 'en';
+function translatePage(lang) {
+  const t = translations[lang] || translations.en;
+  document.getElementById('intro-title').innerText = t.title;
+  document.getElementById('intro-text').innerText = t.text;
+  document.getElementById('question').innerHTML = `<strong>Question:</strong> ${t.question}`;
+  document.getElementById('explanation').innerHTML = `<strong>Explanation:</strong> ${t.explanation}`;
+  document.getElementById('next-btn').innerText = t.button;
+}
+translatePage(selectedLang);
+
+document.getElementById('next-btn').addEventListener('click', () => {
+  window.location.href = 'signup.html';
+});
+</script>
+</body>
+</html>
+
+

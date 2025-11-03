@@ -1,0 +1,187 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title data-lang="title">StudyBolt — Individual Learner Profile</title>
+<style>
+:root {
+  --bg1:#6B73FF; --bg2:#000DFF; --card:#1e1e2f; --accent:#FFD700;
+  --input-bg:rgba(255,255,255,0.08); --input-focus:rgba(255,215,0,0.12);
+  --control-height:48px;
+}
+*{box-sizing:border-box;}
+body {
+  margin:0; font-family:"Poppins",sans-serif; background:linear-gradient(135deg,var(--bg1),var(--bg2));
+  color:#fff; min-height:100vh; display:flex; align-items:center; justify-content:center; padding:24px;
+}
+.card { width:100%; max-width:720px; background:var(--card); border-radius:14px; padding:36px; box-shadow:0 12px 40px rgba(0,0,0,0.45); }
+h2 { color:var(--accent); text-align:center; margin-bottom:6px; }
+p.lead { text-align:center; color:#d9d9e6; margin-bottom:24px; }
+.form-row { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+@media(max-width:700px){.form-row{grid-template-columns:1fr;}}
+.form-group { display:flex; flex-direction:column; gap:6px; margin-bottom:14px; }
+label { color:var(--accent); font-weight:600; font-size:13px; }
+.form-control { height:var(--control-height); padding:10px 12px; border-radius:10px; border:1px solid rgba(255,255,255,0.1); background:var(--input-bg); color:#fff; font-size:15px; outline:none; }
+select.form-control { appearance:none; background-color:var(--input-bg); color:#fff; }
+select.form-control option { background:#1e1e2f; color:#fff; }
+.form-control:focus { box-shadow:0 0 0 4px var(--input-focus); border-color:var(--accent); }
+textarea.form-control { height:120px; resize:vertical; padding:12px; }
+.actions { margin-top:18px; display:flex; gap:12px; align-items:center; }
+button.primary { flex:1; background:var(--accent); color:#000DFF; border:none; padding:12px 16px; border-radius:10px; cursor:pointer; font-weight:700; transition:0.3s; }
+button.primary:hover { background:#ffea70; }
+a.back { color:var(--accent); text-decoration:underline; cursor:pointer; font-size:14px; }
+a.back:hover { color:#fff; }
+.full { grid-column:1 / -1; }
+</style>
+</head>
+<body>
+<main class="card">
+  <h2 data-lang="title">Individual Learner Profile</h2>
+  <p class="lead" data-lang="subtitle">Create your StudyBolt profile as a self-paced learner to access courses, track goals, and improve your skills.</p>
+  <form id="learnerForm">
+    <div class="form-row">
+      <div class="form-group">
+        <label for="firstName" data-lang="firstName">First Name</label>
+        <input id="firstName" class="form-control" type="text" placeholder="" required>
+      </div>
+      <div class="form-group">
+        <label for="lastName" data-lang="lastName">Last Name</label>
+        <input id="lastName" class="form-control" type="text" placeholder="" required>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="email" data-lang="email">Email Address</label>
+        <input id="email" class="form-control" type="email" placeholder="" required>
+      </div>
+      <div class="form-group">
+        <label for="phone" data-lang="phone">Phone Number</label>
+        <input id="phone" class="form-control" type="tel" placeholder="">
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="gender" data-lang="gender">Gender</label>
+        <select id="gender" class="form-control" required>
+          <option value="" disabled selected data-lang="select">Select</option>
+          <option data-lang="male">Male</option>
+          <option data-lang="female">Female</option>
+          <option data-lang="other">Other</option>
+          <option data-lang="preferNot">Prefer not to say</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="learningGoal" data-lang="learningGoal">Learning Goal</label>
+        <select id="learningGoal" class="form-control" required>
+          <option value="" disabled selected data-lang="select">Select</option>
+          <option data-lang="career">Career Growth</option>
+          <option data-lang="exam">Exam Preparation</option>
+          <option data-lang="skill">Skill Development</option>
+          <option data-lang="interest">Personal Interest</option>
+          <option data-lang="other">Other</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group full">
+        <label for="country" data-lang="country">Country</label>
+        <input id="country" class="form-control" type="text" placeholder="Type to search your country" list="countries" required>
+        <datalist id="countries"></datalist>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group full">
+        <label for="bio" data-lang="bio">Tell Us About Yourself</label>
+        <textarea id="bio" class="form-control" placeholder=""></textarea>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="primary" type="submit" data-lang="continue">Continue</button>
+      <a href="profile.html" class="back" data-lang="back">Back</a>
+    </div>
+  </form>
+</main>
+
+<script>
+// 🌍 Translations (expanded)
+const translations = {
+en:{title:"Individual Learner Profile", subtitle:"Create your StudyBolt profile as a self-paced learner to access courses, track goals, and improve your skills.", firstName:"First Name", lastName:"Last Name", email:"Email Address", phone:"Phone Number", gender:"Gender", learningGoal:"Learning Goal", country:"Country", bio:"Briefly describe yourself and your goals", select:"Select", male:"Male", female:"Female", other:"Other", preferNot:"Prefer not to say", career:"Career Growth", exam:"Exam Preparation", skill:"Skill Development", interest:"Personal Interest", continue:"Continue", back:"Back", alert_save:"Learner profile saved — redirecting..."},
+fr:{title:"Profil de l'apprenant", subtitle:"Créez votre profil StudyBolt en tant qu'apprenant autonome pour accéder aux cours, suivre vos objectifs et améliorer vos compétences.", firstName:"Prénom", lastName:"Nom", email:"Adresse e-mail", phone:"Numéro de téléphone", gender:"Genre", learningGoal:"Objectif d'apprentissage", country:"Pays", bio:"Décrivez brièvement vous-même et vos objectifs", select:"Sélectionner", male:"Homme", female:"Femme", other:"Autre", preferNot:"Préférer ne pas dire", career:"Développement de carrière", exam:"Préparation aux examens", skill:"Développement de compétences", interest:"Intérêt personnel", continue:"Continuer", back:"Retour", alert_save:"Profil de l'apprenant enregistré — redirection..."},
+zh:{title:"个人学习者资料", subtitle:"创建您的 StudyBolt 个人资料以访问课程、跟踪目标并提升技能。", firstName:"名", lastName:"姓", email:"电子邮件", phone:"电话号码", gender:"性别", learningGoal:"学习目标", country:"国家", bio:"简要描述您自己和目标", select:"请选择", male:"男", female:"女", other:"其他", preferNot:"不愿透露", career:"职业发展", exam:"考试准备", skill:"技能提升", interest:"个人兴趣", continue:"继续", back:"返回", alert_save:"学习者资料已保存 — 正在跳转..."},
+es:{title:"Perfil de Aprendiz Individual", subtitle:"Crea tu perfil de StudyBolt como aprendiz autodidacta para acceder a cursos, seguir objetivos y mejorar tus habilidades.", firstName:"Nombre", lastName:"Apellido", email:"Correo electrónico", phone:"Número de teléfono", gender:"Género", learningGoal:"Objetivo de aprendizaje", country:"País", bio:"Describe brevemente quién eres y tus objetivos", select:"Seleccionar", male:"Masculino", female:"Femenino", other:"Otro", preferNot:"Prefiero no decir", career:"Crecimiento profesional", exam:"Preparación de exámenes", skill:"Desarrollo de habilidades", interest:"Interés personal", continue:"Continuar", back:"Atrás", alert_save:"Perfil de aprendiz guardado — redirigiendo..."},
+ar:{title:"ملف المتعلم الفردي", subtitle:"قم بإنشاء ملف StudyBolt الخاص بك كمتعلم مستقل للوصول إلى الدورات وتتبع الأهداف وتحسين مهاراتك.", firstName:"الاسم الأول", lastName:"اسم العائلة", email:"البريد الإلكتروني", phone:"رقم الهاتف", gender:"الجنس", learningGoal:"هدف التعلم", country:"الدولة", bio:"صف نفسك وأهدافك باختصار", select:"اختر", male:"ذكر", female:"أنثى", other:"آخر", preferNot:"أفضل عدم القول", career:"تطوير المسار الوظيفي", exam:"التحضير للامتحانات", skill:"تطوير المهارات", interest:"اهتمام شخصي", continue:"استمر", back:"عودة", alert_save:"تم حفظ ملف المتعلم — جاري التحويل..."},
+sw:{title:"Profaili ya Mchunguzi Binafsi", subtitle:"Unda profaili yako ya StudyBolt kama mwanafunzi mwenye kujisomea ili kufikia kozi, kufuatilia malengo, na kuboresha ujuzi wako.", firstName:"Jina la Kwanza", lastName:"Jina la Mwisho", email:"Anwani ya Barua Pepe", phone:"Nambari ya Simu", gender:"Jinsia", learningGoal:"Lengo la Kujifunza", country:"Nchi", bio:"Eleza kwa kifupi wewe na malengo yako", select:"Chagua", male:"Mwanaume", female:"Mwanamke", other:"Mwingine", preferNot:"Sichagui kusema", career:"Ukuaji wa Kazi", exam:"Maandalizi ya Mtihani", skill:"Kuendeleza Ujuzi", interest:"Maslahi Binafsi", continue:"Endelea", back:"Rudi", alert_save:"Profaili ya mwanafunzi imehifadhiwa — inabadilishwa..."},
+ha:{title:"Bayanin ɗalibi", subtitle:"Ƙirƙiri bayanin StudyBolt ɗinka a matsayin mai koyo kai tsaye don samun damar kwasa-kwasai, bibiyar manufofi, da inganta ƙwarewa.", firstName:"Sunan Farko", lastName:"Sunan Ƙarshe", email:"Adireshin Imel", phone:"Lambar Waya", gender:"Jinsi", learningGoal:"Manufar Koyo", country:"Ƙasa", bio:"Bayyana kanka da manufofinka", select:"Zaɓi", male:"Namiji", female:"Mace", other:"Sauran", preferNot:"Ba za a faɗa ba", career:"Haɓakar Aiki", exam:"Shirin Jarrabawa", skill:"Haɓaka Ƙwarewa", interest:"Sha'awa ta Kaina", continue:"Ci gaba", back:"Baya", alert_save:"Bayanin ɗalibi an ajiye — ana turawa..."},
+yo:{title:"Profaili Akẹkọ́", subtitle:"Ṣẹda profaili StudyBolt rẹ gẹgẹbi akẹkọ aladani lati wọle si awọn ẹkọ, tọpa awọn ibi-afẹde, ati mu awọn ọgbọn rẹ dara.", firstName:"Orukọ", lastName:"Orukọ idile", email:"Adirẹsi Imeeli", phone:"Nọmba Foonu", gender:"Ibalopo", learningGoal:"Ero Ikẹkọ", country:"Orilẹ-ede", bio:"Ṣalaye ara rẹ ati awọn ibi-afẹde rẹ", select:"Yan", male:"Okunrin", female:"Obinrin", other:"Miiran", preferNot:"Ma sọ", career:"Ilọsiwaju Iṣẹ", exam:"Igbaradi Iṣẹlẹ", skill:"Idagbasoke Ọgbọn", interest:"Ifẹ Ara ẹni", continue:"Tesiwaju", back:"Pada", alert_save:"Profaili akẹkọ ti fipamọ — nlọ siwaju..."},
+ig:{title:"Profaili Onye Mmụta", subtitle:"Mepụta profaili StudyBolt gị dị ka onye na-amụ onwe ya iji nweta ohere nkuzi, soro ebumnuche, ma melite nkà gị.", firstName:"Aha Mbụ", lastName:"Aha Ikpeazụ", email:"Adreesị Email", phone:"Nọmba ekwentị", gender:"Okike", learningGoal:"Ebumnuche Mmụta", country:"Ọnụ ụzọ", bio:"Kọtụrụ onwe gị na ebumnuche gị", select:"Họrọ", male:"Nwoke", female:"Nwanyị", other:"Ọzọ", preferNot:"Echefuru", career:"Mmepe Ọrụ", exam:"Ịmụ Akwụkwọ", skill:"Ịmụta Nkà", interest:"Ihe Masịrị Onye", continue:"Gaa n'ihu", back:"Laghachi", alert_save:"Profaili onye mmụta echekwara — na-aga n'ihu..."},
+pt:{title:"Perfil de Aprendiz Individual", subtitle:"Crie seu perfil StudyBolt como aprendiz autodidata para acessar cursos, acompanhar metas e melhorar suas habilidades.", firstName:"Nome", lastName:"Sobrenome", email:"Email", phone:"Número de telefone", gender:"Gênero", learningGoal:"Objetivo de Aprendizagem", country:"País", bio:"Descreva brevemente você e seus objetivos", select:"Selecionar", male:"Masculino", female:"Feminino", other:"Outro", preferNot:"Prefiro não dizer", career:"Crescimento Profissional", exam:"Preparação para Exames", skill:"Desenvolvimento de Habilidades", interest:"Interesse Pessoal", continue:"Continuar", back:"Voltar", alert_save:"Perfil salvo — redirecionando..."},
+ru:{title:"Профиль обучающегося", subtitle:"Создайте профиль StudyBolt, чтобы получить доступ к курсам, отслеживать цели и улучшать навыки.", firstName:"Имя", lastName:"Фамилия", email:"Электронная почта", phone:"Телефон", gender:"Пол", learningGoal:"Цель обучения", country:"Страна", bio:"Кратко опишите себя и свои цели", select:"Выбрать", male:"Мужчина", female:"Женщина", other:"Другое", preferNot:"Не указывать", career:"Карьера", exam:"Подготовка к экзаменам", skill:"Развитие навыков", interest:"Личный интерес", continue:"Продолжить", back:"Назад", alert_save:"Профиль сохранен — перенаправление..."},
+de:{title:"Einzelner Lernenden-Profil", subtitle:"Erstellen Sie Ihr StudyBolt-Profil als selbstlernender Nutzer, um auf Kurse zuzugreifen, Ziele zu verfolgen und Ihre Fähigkeiten zu verbessern.", firstName:"Vorname", lastName:"Nachname", email:"E-Mail-Adresse", phone:"Telefonnummer", gender:"Geschlecht", learningGoal:"Lernziel", country:"Land", bio:"Beschreiben Sie kurz sich selbst und Ihre Ziele", select:"Auswählen", male:"Männlich", female:"Weiblich", other:"Andere", preferNot:"Nicht angeben", career:"Karriereentwicklung", exam:"Prüfungsvorbereitung", skill:"Fähigkeitenentwicklung", interest:"Persönliches Interesse", continue:"Weiter", back:"Zurück", alert_save:"Profil gespeichert — Weiterleitung..."}
+};
+
+// 🌎 Populate countries datalist
+const COUNTRIES=[
+"Afghanistan","Albania","Algeria","Andorra","Angola","Argentina","Armenia","Australia","Austria","Azerbaijan",
+"Bahamas","Bahrain","Bangladesh","Barbados","Belarus","Belgium","Belize","Benin","Bhutan","Bolivia",
+"Bosnia and Herzegovina","Botswana","Brazil","Brunei","Bulgaria","Burkina Faso","Burundi","Cambodia","Cameroon","Canada",
+"Central African Republic","Chad","Chile","China","Colombia","Comoros","Congo","Costa Rica","Croatia","Cuba",
+"Cyprus","Czech Republic","Denmark","Djibouti","Dominica","Dominican Republic","Ecuador","Egypt","El Salvador","Equatorial Guinea",
+"Eritrea","Estonia","Eswatini","Ethiopia","Fiji","Finland","France","Gabon","Gambia","Georgia",
+"Germany","Ghana","Greece","Grenada","Guatemala","Guinea","Guinea-Bissau","Guyana","Haiti","Honduras",
+"Hungary","Iceland","India","Indonesia","Iran","Iraq","Ireland","Israel","Italy","Jamaica",
+"Japan","Jordan","Kazakhstan","Kenya","Kiribati","Kuwait","Kyrgyzstan","Laos","Latvia","Lebanon",
+"Lesotho","Liberia","Libya","Liechtenstein","Lithuania","Luxembourg","Madagascar","Malawi","Malaysia","Maldives",
+"Mali","Malta","Marshall Islands","Mauritania","Mauritius","Mexico","Micronesia","Moldova","Monaco","Mongolia",
+"Montenegro","Morocco","Mozambique","Myanmar","Namibia","Nauru","Nepal","Netherlands","New Zealand","Nicaragua",
+"Niger","Nigeria","North Korea","North Macedonia","Norway","Oman","Pakistan","Palau","Panama","Papua New Guinea",
+"Paraguay","Peru","Philippines","Poland","Portugal","Qatar","Romania","Russia","Rwanda","Saint Kitts and Nevis",
+"Saint Lucia","Samoa","San Marino","Sao Tome and Principe","Saudi Arabia","Senegal","Serbia","Seychelles","Sierra Leone","Singapore",
+"Slovakia","Slovenia","Solomon Islands","Somalia","South Africa","South Korea","South Sudan","Spain","Sri Lanka",
+"Sudan","Suriname","Sweden","Switzerland","Syria","Taiwan","Tajikistan","Tanzania","Thailand","Togo",
+"Tonga","Trinidad and Tobago","Tunisia","Turkey","Turkmenistan","Tuvalu","Uganda","Ukraine","United Arab Emirates","United Kingdom",
+"United States","Uruguay","Uzbekistan","Vanuatu","Vatican City","Venezuela","Vietnam","Yemen","Zambia","Zimbabwe"
+];
+
+const countryList = document.getElementById("countries");
+COUNTRIES.forEach(c=>{
+  const opt = document.createElement("option");
+  opt.value = c;
+  countryList.appendChild(opt);
+});
+
+// 🌍 Apply translations
+const userLang = localStorage.getItem("selectedLanguageCode") || "en";
+function applyTranslations(){
+  document.querySelectorAll("[data-lang]").forEach(el=>{
+    const key = el.getAttribute("data-lang");
+    if(translations[userLang] && translations[userLang][key]) el.textContent = translations[userLang][key];
+  });
+  ["firstName","lastName","email","phone","bio"].forEach(id=>{
+    const el = document.getElementById(id);
+    if(el && translations[userLang] && translations[userLang][id]) el.placeholder = translations[userLang][id];
+  });
+}
+applyTranslations();
+
+
+// 🚀 Form submission - redirect to individual-online.html
+  document.getElementById("profileForm").addEventListener("submit", e=>{
+    e.preventDefault();
+    // Optional: you can save form data to localStorage or backend here
+    window.location.href = "welcome-online.html";
+  });
+</script>
+</body>
+</html>
+
+
+
+

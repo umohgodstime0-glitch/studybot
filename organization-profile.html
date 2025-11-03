@@ -1,0 +1,196 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title data-lang="title">StudyBolt — Organization Profile</title>
+<style>
+:root {
+  --bg1:#6B73FF; --bg2:#000DFF; --card:#1e1e2f; --accent:#FFD700;
+  --input-bg:rgba(255,255,255,0.08); --input-focus:rgba(255,215,0,0.12);
+  --control-height:48px;
+}
+*{box-sizing:border-box;}
+body {
+  margin:0; font-family:"Poppins",sans-serif; background:linear-gradient(135deg,var(--bg1),var(--bg2));
+  color:#fff; min-height:100vh; display:flex; align-items:center; justify-content:center; padding:24px;
+}
+.card { width:100%; max-width:720px; background:var(--card); border-radius:14px; padding:36px; box-shadow:0 12px 40px rgba(0,0,0,0.45); }
+h2 { color:var(--accent); text-align:center; margin-bottom:6px; }
+p.lead { text-align:center; color:#d9d9e6; margin-bottom:24px; }
+.form-row { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+@media(max-width:700px){.form-row{grid-template-columns:1fr;}}
+.form-group { display:flex; flex-direction:column; gap:6px; margin-bottom:14px; }
+label { color:var(--accent); font-weight:600; font-size:13px; }
+.form-control { height:var(--control-height); padding:10px 12px; border-radius:10px; border:1px solid rgba(255,255,255,0.1); background:var(--input-bg); color:#fff; font-size:15px; outline:none; }
+select.form-control { appearance:none; background-color:var(--input-bg); color:#fff; background-image:linear-gradient(45deg,rgba(255,215,0,0.2) 50%,transparent 50%), linear-gradient(135deg,transparent 50%,rgba(255,215,0,0.2) 50%); background-position:calc(100% - 18px) calc(1em + 2px),calc(100% - 13px) calc(1em + 2px); background-size:8px 8px,8px 8px; background-repeat:no-repeat; }
+select.form-control option { background:#1e1e2f; color:#fff; }
+.form-control:focus { box-shadow:0 0 0 4px var(--input-focus); border-color:var(--accent); }
+.select-wrapper { position:relative; display:flex; gap:10px; align-items:flex-start; }
+.select-wrapper input, .select-wrapper select { flex:1; }
+ul#countryList { position:absolute; left:0; right:0; top:calc(var(--control-height) + 14px); background:#1e1e2f; border-radius:8px; max-height:180px; overflow:auto; display:none; z-index:10; }
+ul#countryList li { padding:10px 12px; color:#fff; cursor:pointer; }
+ul#countryList li:hover { background:rgba(255,215,0,0.15); color:#000; }
+textarea.form-control { height:120px; resize:vertical; padding:12px; }
+.actions { margin-top:18px; display:flex; gap:12px; align-items:center; }
+button.primary { flex:1; background:var(--accent); color:#000DFF; border:none; padding:12px 16px; border-radius:10px; cursor:pointer; font-weight:700; transition:0.3s; }
+button.primary:hover { background:#ffea70; }
+a.back { color:var(--accent); text-decoration:underline; cursor:pointer; font-size:14px; }
+a.back:hover { color:#fff; }
+.full { grid-column:1 / -1; }
+</style>
+</head>
+<body>
+<main class="card">
+  <h2 data-lang="title">Organization Profile</h2>
+  <p class="lead" data-lang="subtitle">Register your organization, academy, or institution to manage your members and classes on StudyBolt.</p>
+  <form id="orgForm">
+    <div class="form-row">
+      <div class="form-group">
+        <label for="orgName" data-lang="orgName">Organization Name</label>
+        <input id="orgName" class="form-control" type="text" placeholder="" required>
+      </div>
+      <div class="form-group">
+        <label for="orgType" data-lang="orgType">Organization Type</label>
+        <select id="orgType" class="form-control" required>
+          <option value="" disabled selected data-lang="select">Select</option>
+          <option data-lang="school">School</option>
+          <option data-lang="university">University</option>
+          <option data-lang="private">Private Institute</option>
+          <option data-lang="online">Online Academy</option>
+          <option data-lang="company">Company</option>
+          <option data-lang="ngo">NGO / Foundation</option>
+          <option data-lang="other">Other</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="contactPerson" data-lang="contactPerson">Contact Person</label>
+        <input id="contactPerson" class="form-control" type="text" placeholder="" required>
+      </div>
+      <div class="form-group">
+        <label for="email" data-lang="email">Official Email</label>
+        <input id="email" class="form-control" type="email" placeholder="" required>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="phone" data-lang="phone">Contact Number</label>
+        <input id="phone" class="form-control" type="tel" placeholder="">
+      </div>
+      <div class="form-group">
+        <label for="website" data-lang="website">Website</label>
+        <input id="website" class="form-control" type="" placeholder="">
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group full">
+        <label for="countryInput" data-lang="country">Country</label>
+        <div class="select-wrapper">
+          <input id="countryInput" class="form-control" type="text" placeholder="" />
+          <select id="countrySelect" class="form-control"></select>
+          <ul id="countryList"></ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group full">
+        <label for="address" data-lang="address">Organization Address</label>
+        <input id="address" class="form-control" type="text" placeholder="">
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group full">
+        <label for="description" data-lang="description">About Organization</label>
+        <textarea id="description" class="form-control" placeholder=""></textarea>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="primary" type="submit" data-lang="continue">Continue</button>
+      <a href="profile.html" class="back" data-lang="back">Back</a>
+    </div>
+  </form>
+</main>
+
+<script>
+// 🌍 Translations
+const translations = {
+en:{title:"Organization Profile", subtitle:"Register your organization, academy, or institution to manage your members and classes on StudyBolt.", orgName:"Organization Name", orgType:"Organization Type", select:"Select", school:"School", university:"University", private:"Private Institute", online:"Online Academy", company:"Company", ngo:"NGO / Foundation", other:"Other", contactPerson:"Contact Person", email:"Official Email", phone:"Contact Number", website:"Website", country:"Country", address:"Organization Address", description:"About Organization", continue:"Continue", back:"Back", alert_save:"Organization profile saved — redirecting..."},
+fr:{title:"Profil de l'organisation", subtitle:"Inscrivez votre organisation, académie ou institution pour gérer vos membres et classes sur StudyBolt.", orgName:"Nom de l'organisation", orgType:"Type d'organisation", select:"Sélectionner", school:"École", university:"Université", private:"Institut privé", online:"Académie en ligne", company:"Entreprise", ngo:"ONG / Fondation", other:"Autre", contactPerson:"Personne de contact", email:"Email officiel", phone:"Numéro de contact", website:"Site web", country:"Pays", address:"Adresse de l'organisation", description:"À propos de l'organisation", continue:"Continuer", back:"Retour", alert_save:"Profil de l'organisation enregistré — redirection..."},
+zh:{title:"组织资料", subtitle:"注册您的组织、学院或机构以管理 StudyBolt 上的成员和课程。", orgName:"组织名称", orgType:"组织类型", select:"选择", school:"学校", university:"大学", private:"私立学院", online:"在线学院", company:"公司", ngo:"非政府组织 / 基金会", other:"其他", contactPerson:"联系人", email:"官方邮箱", phone:"联系电话", website:"网站", country:"国家", address:"机构地址", description:"关于机构", continue:"继续", back:"返回", alert_save:"组织资料已保存 — 正在跳转..."},
+ha:{title:"Bayanin Ƙungiya", subtitle:"Yi rijistar ƙungiyar ku, makaranta, ko cibiyar ku don sarrafa mambobi da darussan ku a StudyBolt.", orgName:"Sunan Ƙungiya", orgType:"Nau'in Ƙungiya", select:"Zaɓi", school:"Makaranta", university:"Jami'a", private:"Ƙungiya ta Kwamfuta", online:"Academy ta Yanar Gizo", company:"Kamfani", ngo:"NGO / Ƙungiya", other:"Sauran", contactPerson:"Mutumin Tuntuɓa", email:"Imel na Hukuma", phone:"Lambar Tuntuɓa", website:"Yanar Gizo", country:"Ƙasa", address:"Adireshin Ƙungiya", description:"Game da Ƙungiya", continue:"Ci gaba", back:"Baya", alert_save:"Bayanin ƙungiya an ajiye — ana turawa..."},
+yo:{title:"Profaili Ẹgbẹ", subtitle:"Forukọsilẹ agbari rẹ, ile-ẹkọ, tabi ile-iṣẹ lati ṣakoso awọn ọmọ ẹgbẹ ati awọn kilasi lori StudyBolt.", orgName:"Orukọ Ẹgbẹ", orgType:"Iru Ẹgbẹ", select:"Yan", school:"Ile-iwe", university:"Yunifásítì", private:"Ile-ẹkọ Aladani", online:"Akademi Lori Ayelujara", company:"Ile-iṣẹ", ngo:"NGO / Iṣẹ", other:"Miiran", contactPerson:"Oluranlọwọ Kan", email:"Imeeli osise", phone:"Nọmba Kan", website:"Aaye ayelujara", country:"Orilẹ-ede", address:"Adirẹsi Ẹgbẹ", description:"Nipa Ẹgbẹ", continue:"Tesiwaju", back:"Pada", alert_save:"Profaili ẹgbẹ ti fipamọ — nlọ siwaju..."},
+ig:{title:"Profaili Ụlọ Ọrụ", subtitle:"Debanye aha ụlọ ọrụ, mahadum, ma ọ bụ ụlọ ọrụ gị iji jikwaa ndị otu na klas gị na StudyBolt.", orgName:"Aha Ụlọ Ọrụ", orgType:"Ụdị Ụlọ Ọrụ", select:"Họrọ", school:"Ụlọ akwụkwọ", university:"Mahadum", private:"Ụlọ Akwụkwọ Nkeonwe", online:"Mahadum Ịntanetị", company:"Ụlọ ọrụ", ngo:"NGO / Foundation", other:"Ọzọ", contactPerson:"Ndị Na-akpọtụrụ", email:"Email Ọfịs", phone:"Nọmba ekwentị", website:"Weebụsaịtị", country:"Ọnụ ụzọ", address:"Adreesị Ụlọ Ọrụ", description:"Banyere Ụlọ Ọrụ", continue:"Gaa n'ihu", back:"Laghachi", alert_save:"Profaili ụlọ ọrụ echekwara — na-aga n'ihu..."},
+ar:{title:"ملف المؤسسة", subtitle:"سجل مؤسستك أو أكاديميتك لإدارة الأعضاء والفصول على StudyBolt.", orgName:"اسم المؤسسة", orgType:"نوع المؤسسة", select:"اختر", school:"مدرسة", university:"جامعة", private:"معهد خاص", online:"أكاديمية على الإنترنت", company:"شركة", ngo:"منظمة غير حكومية / مؤسسة", other:"أخرى", contactPerson:"جهة الاتصال", email:"البريد الإلكتروني الرسمي", phone:"رقم الاتصال", website:"الموقع الإلكتروني", country:"الدولة", address:"عنوان المؤسسة", description:"عن المؤسسة", continue:"استمر", back:"رجوع", alert_save:"تم حفظ ملف المؤسسة — جاري التحويل..."},
+es:{title:"Perfil de la Organización", subtitle:"Registre su organización, academia o institución para administrar sus miembros y clases en StudyBolt.", orgName:"Nombre de la Organización", orgType:"Tipo de Organización", select:"Seleccione", school:"Escuela", university:"Universidad", private:"Instituto Privado", online:"Academia en Línea", company:"Empresa", ngo:"ONG / Fundación", other:"Otro", contactPerson:"Persona de Contacto", email:"Correo Oficial", phone:"Número de Contacto", website:"Sitio Web", country:"País", address:"Dirección de la Organización", description:"Acerca de la Organización", continue:"Continuar", back:"Atrás", alert_save:"Perfil de la organización guardado — redirigiendo..."},
+sw:{title:"Profaili ya Taasisi", subtitle:"Jisajili taasisi yako, shule, au chuo ili kusimamia wanachama na madarasa yako kwenye StudyBolt.", orgName:"Jina la Taasisi", orgType:"Aina ya Taasisi", select:"Chagua", school:"Shule", university:"Chuo Kikuu", private:"Taasis ya Kibinafsi", online:"Akademi Mtandaoni", company:"Kampuni", ngo:"NGO / Taasisi", other:"Mwingine", contactPerson:"Mtu wa Mawasiliano", email:"Barua pepe Rasmi", phone:"Nambari ya Mawasiliano", website:"Tovuti", country:"Nchi", address:"Anwani ya Taasisi", description:"Kuhusu Taasisi", continue:"Endelea", back:"Rudi", alert_save:"Profaili ya taasisi imehifadhiwa — inabadilishwa..."}
+};
+
+// 🌍 Apply language
+const userLang = localStorage.getItem("selectedLanguageCode") || "en";
+function applyTranslations(){
+  document.querySelectorAll("[data-lang]").forEach(el=>{
+    const key=el.getAttribute("data-lang");
+    if(translations[userLang] && translations[userLang][key]) el.textContent=translations[userLang][key];
+  });
+  ["orgName","contactPerson","email","phone","website","countryInput","address","description"].forEach(id=>{
+    const el=document.getElementById(id);
+    if(el && translations[userLang] && translations[userLang][id]) el.placeholder=translations[userLang][id];
+  });
+  document.querySelectorAll("option[data-lang]").forEach(opt=>{
+    const key=opt.getAttribute("data-lang");
+    if(translations[userLang] && translations[userLang][key]) opt.textContent=translations[userLang][key];
+  });
+}
+applyTranslations();
+
+// 🌎 Country search & select
+const COUNTRIES=["Nigeria","Ghana","Kenya","South Africa","United States","United Kingdom","India","Canada","Australia","Brazil","France","Germany","China","Japan","Italy","Spain","Mexico","Egypt"];
+const countrySelect=document.getElementById('countrySelect');
+const countryInput=document.getElementById('countryInput');
+const countryListEl=document.getElementById('countryList');
+
+function populateSelect(list){
+  countrySelect.innerHTML='';
+  list.forEach(c=>{
+    const o=document.createElement('option'); o.value=c; o.textContent=c; countrySelect.appendChild(o);
+  });
+}
+populateSelect(COUNTRIES);
+
+countrySelect.addEventListener('change',()=>countryInput.value=countrySelect.value);
+countryInput.addEventListener('input',()=>{
+  const q=countryInput.value.trim().toLowerCase();
+  if(!q){countryListEl.style.display='none';populateSelect(COUNTRIES);return;}
+  const filtered=COUNTRIES.filter(c=>c.toLowerCase().includes(q));
+  countryListEl.innerHTML='';
+  if(filtered.length){
+    filtered.forEach(c=>{
+      const li=document.createElement('li'); li.textContent=c;
+      li.onclick=()=>{countryInput.value=c; populateSelect([c]); countryListEl.style.display='none';};
+      countryListEl.appendChild(li);
+    });
+    countryListEl.style.display='block';
+  } else countryListEl.style.display='none';
+});
+document.addEventListener('click',e=>{ if(!e.target.closest('.select-wrapper')) countryListEl.style.display='none'; });
+
+// 🚀 Form submission - redirect to organisation-offline.html
+document.getElementById("orgForm").addEventListener("submit", e => {
+    e.preventDefault();
+    // Optional: save form data here
+    window.location.href = "organization-offline.html";
+});
+
+</script>
+</body>
+</html>
+

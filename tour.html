@@ -1,0 +1,296 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title data-translate="tour_title">Welcome to StudyBolt</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: radial-gradient(circle at center, #000DFF 0%, #000 100%);
+    color: #fff;
+    overflow: hidden;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .tour-container {
+    text-align: center;
+    max-width: 800px;
+    padding: 40px;
+    background: rgba(0,0,0,0.6);
+    border-radius: 25px;
+    box-shadow: 0 0 50px rgba(255,215,0,0.3);
+    position: relative;
+    animation: fadeIn 2s ease-in-out;
+  }
+
+  .slide {
+    display: none;
+    animation: fadeSlide 1.5s ease;
+  }
+
+  .slide.active {
+    display: block;
+  }
+
+  .slide img {
+    width: 300px;
+    border-radius: 15px;
+    margin: 25px 0;
+    box-shadow: 0 0 25px rgba(107,115,255,0.8);
+  }
+
+  h2 {
+    color: #FFD700;
+    font-size: 2em;
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+  }
+
+  p {
+    font-size: 1.2em;
+    color: #ddd;
+    margin-bottom: 25px;
+    line-height: 1.6;
+  }
+
+  .buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+  }
+
+  button {
+    background: linear-gradient(135deg, #6B73FF, #000DFF);
+    border: none;
+    color: #fff;
+    padding: 12px 25px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1em;
+    transition: 0.3s;
+  }
+
+  button:hover {
+    background: #FFD700;
+    color: #000;
+    transform: scale(1.05);
+  }
+
+  @keyframes fadeIn {
+    from {opacity: 0; transform: scale(0.95);}
+    to {opacity: 1; transform: scale(1);}
+  }
+
+  @keyframes fadeSlide {
+    from {opacity: 0; transform: translateY(30px);}
+    to {opacity: 1; transform: translateY(0);}
+  }
+
+  .glow {
+    color: #FFD700;
+    text-shadow: 0 0 10px #FFD700, 0 0 30px #FFD700;
+  }
+
+  canvas#bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+  }
+</style>
+</head>
+<body>
+
+<canvas id="bg"></canvas>
+
+<div class="tour-container">
+  <div class="slide active">
+    <h2 class="glow" data-translate="tour_1_title">🚀 Welcome to StudyBolt</h2>
+    <img src="https://cdn.pixabay.com/photo/2020/06/21/14/24/ai-5327050_960_720.jpg" alt="AI Learning">
+    <p data-translate="tour_1_text">Enter the next era of learning — where Artificial Intelligence understands how you learn best.</p>
+  </div>
+
+  <div class="slide">
+    <h2 class="glow" data-translate="tour_2_title">🤖 Meet Your AI Tutor</h2>
+    <img src="https://cdn.pixabay.com/photo/2020/07/01/12/58/robot-5354028_960_720.jpg" alt="AI Tutor">
+    <p data-translate="tour_2_text">Your personal StudyBolt companion guides, explains, and adapts to your style in real time.</p>
+  </div>
+
+  <div class="slide">
+    <h2 class="glow" data-translate="tour_3_title">🌍 A Global Learning Community</h2>
+    <img src="https://cdn.pixabay.com/photo/2018/01/15/07/51/network-3087864_960_720.jpg" alt="Global Students">
+    <p data-translate="tour_3_text">Connect with students and experts from every corner of the world — in your language.</p>
+  </div>
+
+  <div class="slide">
+    <h2 class="glow" data-translate="tour_4_title">⚡ Learn. Understand. Excel.</h2>
+    <img src="https://cdn.pixabay.com/photo/2018/04/19/10/36/artificial-intelligence-3337532_960_720.jpg" alt="Powerful Learning">
+    <p data-translate="tour_4_text">StudyBolt helps you understand, not cram — and prepares you for a lifetime of mastery.</p>
+  </div>
+
+  <div class="buttons">
+    <button id="prevBtn" onclick="prevSlide()">⬅ Back</button>
+    <button id="nextBtn" onclick="nextSlide()">Next ➡</button>
+  </div>
+</div>
+
+<script>
+// Particle Background
+const canvas = document.getElementById("bg");
+const ctx = canvas.getContext("2d");
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+let stars = [];
+for(let i=0;i<200;i++){
+  stars.push({x:Math.random()*canvas.width,y:Math.random()*canvas.height,r:Math.random()*2});
+}
+function drawStars(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  ctx.fillStyle = "#FFD700";
+  for(let star of stars){
+    ctx.beginPath();
+    ctx.arc(star.x,star.y,star.r,0,Math.PI*2);
+    ctx.fill();
+  }
+  requestAnimationFrame(drawStars);
+}
+drawStars();
+
+// Tour logic
+let current=0;
+const slides=document.querySelectorAll(".slide");
+function showSlide(n){
+  slides.forEach((s,i)=>s.classList.toggle("active",i===n));
+  document.getElementById("prevBtn").style.display=n===0?"none":"inline-block";
+  document.getElementById("nextBtn").textContent=n===slides.length-1?"Finish":"Next ➡";
+}
+function nextSlide(){
+  if(current<slides.length-1){current++;showSlide(current);}
+  else{window.location.href="profile.html";}
+}
+function prevSlide(){
+  if(current>0){current--;showSlide(current);}
+}
+showSlide(0);
+
+// Multilingual support
+const lang = localStorage.getItem('selectedLanguageCode') || 'en';
+const translations = {
+  en: {
+    tour_title: "Welcome to StudyBolt",
+    tour_1_title: "🚀 Welcome to StudyBolt",
+    tour_1_text: "Enter the next era of learning — where Artificial Intelligence understands how you learn best.",
+    tour_2_title: "🤖 Meet Your AI Tutor",
+    tour_2_text: "Your personal StudyBolt companion guides, explains, and adapts to your learning style in real time.",
+    tour_3_title: "🌍 A Global Learning Community",
+    tour_3_text: "Connect with students and experts from every corner of the world — in your language.",
+    tour_4_title: "⚡ Learn. Understand. Excel.",
+    tour_4_text: "StudyBolt helps you understand, not cram — and prepares you for a lifetime of mastery."
+  },
+  fr: {
+    tour_title: "Bienvenue sur StudyBolt",
+    tour_1_title: "🚀 Bienvenue sur StudyBolt",
+    tour_1_text: "Entrez dans une nouvelle ère de l'apprentissage où l'IA comprend comment vous apprenez le mieux.",
+    tour_2_title: "🤖 Rencontrez votre tuteur IA",
+    tour_2_text: "Votre compagnon StudyBolt s'adapte à votre style d'apprentissage en temps réel.",
+    tour_3_title: "🌍 Une communauté mondiale d'apprenants",
+    tour_3_text: "Connectez-vous avec des étudiants et des experts du monde entier, dans votre langue.",
+    tour_4_title: "⚡ Apprenez. Comprenez. Excellez.",
+    tour_4_text: "StudyBolt vous aide à comprendre, pas à mémoriser — et à réussir durablement."
+  },
+  sw: {
+    tour_title: "Karibu StudyBolt",
+    tour_1_title: "🚀 Karibu StudyBolt",
+    tour_1_text: "Ingiza enzi mpya ya kujifunza — ambapo AI inaelewa jinsi unavyopendelea kujifunza.",
+    tour_2_title: "🤖 Kutana na Mwalimu Wako wa AI",
+    tour_2_text: "Msaada wako wa StudyBolt anakufundisha, kueleza, na kuendana na mtindo wako wa kujifunza kwa wakati halisi.",
+    tour_3_title: "🌍 Jamii ya Kujifunza Duniani",
+    tour_3_text: "Unganisha na wanafunzi na wataalamu kutoka kona zote za dunia — kwa lugha yako.",
+    tour_4_title: "⚡ Jifunze. Elewa. Kamilisha.",
+    tour_4_text: "StudyBolt inakusaidia kuelewa, sio kukariri — na inakuandaa kwa maisha ya ujuzi."
+  },
+  ha: {
+    tour_title: "Barka da zuwa StudyBolt",
+    tour_1_title: "🚀 Barka da zuwa StudyBolt",
+    tour_1_text: "Shiga sabon zamani na koyo — inda AI ke fahimtar yadda kake koyo mafi kyau.",
+    tour_2_title: "🤖 Sadu da Malaminka na AI",
+    tour_2_text: "Abokin StudyBolt naka yana jagorantar, yana bayanin, kuma yana dacewa da salon koyo naka a ainihin lokaci.",
+    tour_3_title: "🌍 Al’umma ta Koyo Duniya",
+    tour_3_text: "Haɗu da ɗalibai da kwararru daga ko’ina cikin duniya — a cikin harshenka.",
+    tour_4_title: "⚡ Koyi. Fahimta. Yi Fice.",
+    tour_4_text: "StudyBolt yana taimaka maka ka fahimta, ba kawai kwaikwaya ba — kuma yana shirya ka don samun kwarewa na rayuwa."
+  },
+  yo: {
+    tour_title: "Kaabọ si StudyBolt",
+    tour_1_title: "🚀 Kaabọ si StudyBolt",
+    tour_1_text: "Tẹle ipele tuntun ti ẹkọ — nibiti AI loye bi o ṣe kọ ẹkọ dara julọ.",
+    tour_2_title: "🤖 Pade Olukọ AI rẹ",
+    tour_2_text: "Ọrẹ StudyBolt rẹ n ṣe itọsọna, ṣalaye, ati ba ọna rẹ ṣe ni akoko gidi.",
+    tour_3_title: "🌍 Agbegbe Ẹkọ Kariaye",
+    tour_3_text: "Sopọ pẹlu awọn ọmọ ile-iwe ati awọn amoye lati gbogbo agbala aye — ni ede rẹ.",
+    tour_4_title: "⚡ Kọ ẹkọ. Loye. Ṣe Aṣeyọri.",
+    tour_4_text: "StudyBolt n ṣe iranlọwọ fun ọ lati loye, kii ṣe lati kọ ẹkọ laileto — ati pe o mura ọ fun iṣakoso igbesi aye."
+  },
+  ig: {
+    tour_title: "Nabata na StudyBolt",
+    tour_1_title: "🚀 Nabata na StudyBolt",
+    tour_1_text: "Banye na ọgbọ ọzọ nke ọmụmụ — ebe AI na-aghọta otu ị si amụta nke ọma.",
+    tour_2_title: "🤖 Zute Onye nkuzi AI gị",
+    tour_2_text: "Onye StudyBolt gị na-enyere gị, na-akọwa, na-adabara usoro gị n’oge a.",
+    tour_3_title: "🌍 Mgbakọ Ndị Na-amụta Ụwa",
+    tour_3_text: "Jikọọ na ụmụ akwụkwọ na ndị ọkachamara site n’akụkụ niile nke ụwa — na asụsụ gị.",
+    tour_4_title: "⚡ Mụta. Ghọta. Gbaa Ọma.",
+    tour_4_text: "StudyBolt na-enyere gị ịghọta, ọ bụghị icheta naanị — ma na-eme ka ị kwadebe maka ndụ niile nke ịma."
+  },
+  ar: {
+    tour_title: "مرحبًا بك في StudyBolt",
+    tour_1_title: "🚀 مرحبًا بك في StudyBolt",
+    tour_1_text: "ادخل عصر التعلم الجديد — حيث تفهم الذكاء الاصطناعي طريقة تعلمك بشكل أفضل.",
+    tour_2_title: "🤖 تعرف على معلمك الذكي",
+    tour_2_text: "رفيق StudyBolt الشخصي يوجهك ويشرح ويتكيف مع أسلوبك في التعلم في الوقت الفعلي.",
+    tour_3_title: "🌍 مجتمع تعليمي عالمي",
+    tour_3_text: "تواصل مع الطلاب والخبراء من كل أنحاء العالم — بلغتك.",
+    tour_4_title: "⚡ تعلم. افهم. تفوق.",
+    tour_4_text: "يساعدك StudyBolt على الفهم، وليس الحفظ — ويجهزك لإتقان مدى الحياة."
+  },
+  zh: {
+    tour_title: "欢迎来到 StudyBolt",
+    tour_1_title: "🚀 欢迎来到 StudyBolt",
+    tour_1_text: "进入下一个学习时代——人工智能理解你最佳的学习方式。",
+    tour_2_title: "🤖 认识你的 AI 导师",
+    tour_2_text: "你的 StudyBolt 伙伴实时指导、解释并适应你的学习风格。",
+    tour_3_title: "🌍 全球学习社区",
+    tour_3_text: "与来自世界各地的学生和专家连接——使用你的语言。",
+    tour_4_title: "⚡ 学习。理解。卓越。",
+    tour_4_text: "StudyBolt 帮助你理解，而不是死记硬背——并为终身精通做好准备。"
+  },
+  es: {
+    tour_title: "Bienvenido a StudyBolt",
+    tour_1_title: "🚀 Bienvenido a StudyBolt",
+    tour_1_text: "Entra en la próxima era del aprendizaje, donde la IA comprende cómo aprendes mejor.",
+    tour_2_title: "🤖 Conoce a tu tutor de IA",
+    tour_2_text: "Tu compañero StudyBolt personal guía, explica y se adapta a tu estilo de aprendizaje en tiempo real.",
+    tour_3_title: "🌍 Una comunidad global de aprendizaje",
+    tour_3_text: "Conéctate con estudiantes y expertos de todo el mundo — en tu idioma.",
+    tour_4_title: "⚡ Aprende. Comprende. Destaca.",
+    tour_4_text: "StudyBolt te ayuda a entender, no a memorizar — y te prepara para una vida de maestría."
+  }
+};
+
+// Apply translations
+document.querySelectorAll("[data-translate]").forEach(el=>{
+  const key=el.getAttribute("data-translate");
+  if(translations[lang] && translations[lang][key]) el.textContent = translations[lang][key];
+});
+</script>
+</body>
+</html>

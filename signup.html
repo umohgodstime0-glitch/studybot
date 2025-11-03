@@ -1,0 +1,211 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StudyBolt - Sign Up</title>
+<style>
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #6B73FF, #000DFF);
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+  }
+
+  .container {
+    background: #1e1e2f;
+    padding: 40px 50px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+    width: 100%;
+    max-width: 500px;
+  }
+
+  h2 {
+    text-align: center;
+    color: #FFD700;
+    margin-bottom: 30px;
+  }
+
+  .form-group {
+    margin-bottom: 18px;
+  }
+
+  label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 6px;
+  }
+
+  input, select {
+    width: 100%;
+    padding: 12px;
+    height: 48px;
+    border-radius: 8px;
+    border: none;
+    font-size: 16px;
+    box-sizing: border-box;
+    background: #2b2b3d;
+    color: #fff;
+  }
+
+  select option {
+    background: #2b2b3d;
+    color: #fff;
+  }
+
+  .checkbox-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    margin-top: 10px;
+    flex-wrap: wrap;
+  }
+
+  .checkbox-container input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    accent-color: #FFD700;
+    cursor: pointer;
+    margin-right: 8px;
+  }
+
+  .checkbox-container label {
+    flex: 1;
+  }
+
+  .checkbox-container a {
+    color: #FFD700;
+    text-decoration: underline;
+  }
+
+  button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 25px;
+    background-color: #FFD700;
+    color: #000;
+    font-size: 16px;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  button:hover {
+    background-color: #FFC107;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <h2 data-translate="signup_title">Create Your StudyBolt Account</h2>
+  <form id="signupForm">
+    <div class="form-group">
+      <label data-translate="name">Name</label>
+      <input type="text" required>
+    </div>
+    <div class="form-group">
+      <label data-translate="age">Age</label>
+      <input type="number" required>
+    </div>
+    <div class="form-group">
+      <label data-translate="gender">Gender</label>
+      <select required>
+        <option data-translate="male">Male</option>
+        <option data-translate="female">Female</option>
+        <option data-translate="other">Other</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label data-translate="country">Country</label>
+      <select id="country" name="country" required></select>
+    </div>
+    <div class="form-group">
+      <label data-translate="address">Address</label>
+      <input type="text" required>
+    </div>
+    <div class="form-group">
+      <label data-translate="state">State</label>
+      <input type="text" required>
+    </div>
+    <div class="form-group">
+      <label for="email" data-translate="email">Email</label>
+      <input type="email" id="email" required>
+    </div>
+    <div class="form-group">
+      <label data-translate="password">Password</label>
+      <input type="password" id="password" required>
+    </div>
+    <div class="form-group">
+      <label data-translate="confirm_password">Confirm Password</label>
+      <input type="password" id="confirmPassword" required>
+    </div>
+
+    <div class="checkbox-container">
+      <input type="checkbox" id="terms" required>
+      <label for="terms" data-translate="terms">
+        I agree to the <a href="terms.html">Terms</a> and <a href="privacy.html">Privacy Policy</a>
+      </label>
+    </div>
+
+    <button type="submit" data-translate="signup_button">Sign Up</button>
+  </form>
+</div>
+
+<script>
+// Country list
+const countries = ["Afghanistan","Albania","Algeria","Angola","Argentina","Australia","Austria","Bangladesh","Belgium","Benin","Botswana","Brazil","Cameroon","Canada","Chile","China","Colombia","Congo","Costa Rica","Croatia","Cuba","Cyprus","Denmark","Dominican Republic","Ecuador","Egypt","Ethiopia","Finland","France","Gabon","Gambia","Germany","Ghana","Greece","Guinea","Haiti","Hungary","Iceland","India","Indonesia","Iran","Iraq","Ireland","Israel","Italy","Jamaica","Japan","Jordan","Kenya","Kuwait","Lebanon","Lesotho","Liberia","Libya","Madagascar","Malawi","Malaysia","Mali","Mexico","Morocco","Mozambique","Namibia","Nepal","Netherlands","New Zealand","Niger","Nigeria","Norway","Pakistan","Palestine","Panama","Peru","Philippines","Poland","Portugal","Qatar","Romania","Russia","Rwanda","Saudi Arabia","Senegal","Serbia","Sierra Leone","Singapore","Slovakia","Slovenia","Somalia","South Africa","South Korea","Spain","Sri Lanka","Sudan","Sweden","Switzerland","Syria","Tanzania","Thailand","Togo","Trinidad and Tobago","Tunisia","Turkey","Uganda","Ukraine","United Arab Emirates","United Kingdom","United States","Venezuela","Vietnam","Zambia","Zimbabwe"];
+const countrySelect = document.getElementById("country");
+countries.forEach(c => {
+  const opt = document.createElement("option");
+  opt.value = c;
+  opt.textContent = c;
+  countrySelect.appendChild(opt);
+});
+
+// Translations (English + major + African languages)
+const translations = {
+  en:{signup_title:"Create Your StudyBolt Account",name:"Name",age:"Age",gender:"Gender",male:"Male",female:"Female",other:"Other",country:"Country",address:"Address",state:"State",email:"Email",password:"Password",confirm_password:"Confirm Password",terms:"I agree to the Terms and Privacy Policy",signup_button:"Sign Up"},
+  fr:{signup_title:"Créez votre compte StudyBolt",name:"Nom",age:"Âge",gender:"Sexe",male:"Homme",female:"Femme",other:"Autre",country:"Pays",address:"Adresse",state:"État",email:"Email",password:"Mot de passe",confirm_password:"Confirmer le mot de passe",terms:"J'accepte les termes et la politique de confidentialité",signup_button:"S'inscrire"},
+  es:{signup_title:"Crea tu cuenta StudyBolt",name:"Nombre",age:"Edad",gender:"Género",male:"Masculino",female:"Femenino",other:"Otro",country:"País",address:"Dirección",state:"Estado",email:"Correo electrónico",password:"Contraseña",confirm_password:"Confirmar contraseña",terms:"Acepto los términos y la política de privacidad",signup_button:"Registrarse"},
+  ar:{signup_title:"إنشاء حساب StudyBolt",name:"الاسم",age:"العمر",gender:"الجنس",male:"ذكر",female:"أنثى",other:"آخر",country:"الدولة",address:"العنوان",state:"الولاية",email:"البريد الإلكتروني",password:"كلمة المرور",confirm_password:"تأكيد كلمة المرور",terms:"أوافق على الشروط وسياسة الخصوصية",signup_button:"إنشاء الحساب"},
+  zh:{signup_title:"创建您的 StudyBolt 帐户",name:"姓名",age:"年龄",gender:"性别",male:"男",female:"女",other:"其他",country:"国家",address:"地址",state:"州/省",email:"电子邮件",password:"密码",confirm_password:"确认密码",terms:"我同意条款和隐私政策",signup_button:"注册"},
+  yo:{signup_title:"Ṣẹda àkọọlẹ StudyBolt rẹ",name:"Orukọ",age:"Ọjọ ori",gender:"Ibalopo",male:"Okunrin",female:"Obinrin",other:"Miiran",country:"Orilẹ-ede",address:"Adirẹsi",state:"Ipinle",email:"Imeeli",password:"Ọrọ aṣina",confirm_password:"Jẹrisi ọrọ aṣina",terms:"Mo gba pẹlu Awọn ofin ati Ilana Aṣiri",signup_button:"Forukọsilẹ"},
+  ig:{signup_title:"Mepụta Akaụntụ StudyBolt gị",name:"Aha",age:"Afọ",gender:"Okike",male:"Nwoke",female:"Nwanyị",other:"Ozo",country:"Obodo",address:"Adreesị",state:"Steeti",email:"Email",password:"Okwu nzuzo",confirm_password:"Kwenye okwu nzuzo",terms:"Ana m ekweta na usoro na amụma nzuzo",signup_button:"Debanye aha"},
+  ha:{signup_title:"Ƙirƙiri Asusun StudyBolt ɗinka",name:"Suna",age:"Shekara",gender:"Jinsi",male:"Namiji",female:"Mace",other:"Sauran",country:"Ƙasa",address:"Adireshi",state:"Jiha",email:"Imel",password:"Kalmar sirri",confirm_password:"Tabbatar da kalmar sirri",terms:"Na yarda da sharudda da manufar sirri",signup_button:"Yi rijista"}
+};
+
+// Apply language from localStorage
+const lang = localStorage.getItem('selectedLanguageCode') || 'en';
+document.querySelectorAll('[data-translate]').forEach(el => {
+  const key = el.getAttribute('data-translate');
+  if (translations[lang] && translations[lang][key]) el.textContent = translations[lang][key];
+});
+
+// Password check + redirect
+document.getElementById('signupForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const pass = document.getElementById('password').value;
+  const confirm = document.getElementById('confirmPassword').value;
+  if (pass !== confirm) {
+    alert("Passwords do not match!");
+    return;
+  }
+  window.location.href = "login.html";
+});
+</script>
+</body>
+</html>
+
+
+
+
+

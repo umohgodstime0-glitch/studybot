@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1.0" />
+<title data-lang="title">StudyBolt | Online Subscription</title>
+<style>
+:root {
+  --bg1:#6B73FF; --bg2:#000DFF; --card:#1e1e2f; --accent:#FFD700;
+  --control-height:48px; --input-bg:rgba(255,255,255,0.08); --input-focus:rgba(255,215,0,0.12);
+}
+*{box-sizing:border-box;}
+body {
+  margin:0; font-family:'Poppins',sans-serif;
+  background: linear-gradient(135deg,var(--bg1),var(--bg2));
+  color:#fff; min-height:100vh; display:flex; align-items:center; justify-content:center; padding:24px;
+}
+.card { width:100%; max-width:800px; background:var(--card); border-radius:14px; padding:36px; box-shadow:0 12px 40px rgba(0,0,0,0.45); }
+h2 { color:var(--accent); text-align:center; margin-bottom:12px; }
+p.lead { text-align:center; color:#d9d9e6; margin-bottom:24px; }
+.plan-container { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:20px; }
+.plan-card { background:rgba(255,255,255,0.08); padding:24px; border-radius:12px; text-align:center; transition:0.3s; cursor:pointer; }
+.plan-card:hover { background:rgba(255,215,0,0.15); }
+.plan-title { font-size:18px; font-weight:700; margin-bottom:8px; }
+.plan-price { font-size:24px; font-weight:800; margin-bottom:12px; }
+.plan-duration { font-size:14px; margin-bottom:16px; }
+.plan-btn { background:var(--accent); color:#000DFF; border:none; padding:10px 16px; border-radius:10px; font-weight:700; cursor:pointer; transition:0.3s; }
+.plan-btn:hover { background:#ffea70; }
+a.back { color:var(--accent); text-decoration:underline; display:block; text-align:center; margin-top:20px; }
+a.back:hover { color:#fff; }
+</style>
+</head>
+<body>
+
+<main class="card">
+  <h2 data-lang="title">Online Subscription Plans</h2>
+  <p class="lead" data-lang="subtitle">Select your educational level or type of use to see pricing.</p>
+
+  <div class="plan-container">
+    <div class="plan-card" data-plan="student">
+      <div class="plan-title" data-lang="studentTitle">Student</div>
+      <div class="plan-price" data-lang="studentPrice">$15</div>
+      <div class="plan-duration" data-lang="studentDuration">Per month</div>
+      <button class="plan-btn" data-lang="subscribe">Subscribe</button>
+    </div>
+    <div class="plan-card" data-plan="teacher">
+      <div class="plan-title" data-lang="teacherTitle">Teacher</div>
+      <div class="plan-price" data-lang="teacherPrice">$25</div>
+      <div class="plan-duration" data-lang="teacherDuration">Per month</div>
+      <button class="plan-btn" data-lang="subscribe">Subscribe</button>
+    </div>
+    <div class="plan-card" data-plan="general">
+      <div class="plan-title" data-lang="generalTitle">General / Other</div>
+      <div class="plan-price" data-lang="generalPrice">$20</div>
+      <div class="plan-duration" data-lang="generalDuration">Per month</div>
+      <button class="plan-btn" data-lang="subscribe">Subscribe</button>
+    </div>
+  </div>
+
+  <a href="online-permission.html" class="back" data-lang="back">Back</a>
+</main>
+
+<script>
+// 🌐 Multi-language translations
+const translations = {
+en:{title:"Online Subscription Plans", subtitle:"Select your educational level or type of use to see pricing.",
+    studentTitle:"Student", studentPrice:"$15", studentDuration:"Per month",
+    teacherTitle:"Teacher", teacherPrice:"$25", teacherDuration:"Per month",
+    generalTitle:"General / Other", generalPrice:"$20", generalDuration:"Per month",
+    subscribe:"Subscribe", back:"Back"},
+zh:{title:"在线订阅计划", subtitle:"选择您的教育级别或使用类型查看价格。",
+    studentTitle:"学生", studentPrice:"$15", studentDuration:"每月",
+    teacherTitle:"教师", teacherPrice:"$25", teacherDuration:"每月",
+    generalTitle:"普通 / 其他", generalPrice:"$20", generalDuration:"每月",
+    subscribe:"订阅", back:"返回"},
+fr:{title:"Plans d'abonnement en ligne", subtitle:"Sélectionnez votre niveau d'éducation ou type d'utilisation pour voir les prix.",
+    studentTitle:"Étudiant", studentPrice:"15$", studentDuration:"Par mois",
+    teacherTitle:"Enseignant", teacherPrice:"25$", teacherDuration:"Par mois",
+    generalTitle:"Général / Autre", generalPrice:"20$", generalDuration:"Par mois",
+    subscribe:"S'abonner", back:"Retour"},
+ha:{title:"Shirin Biyan Kuɗi Na Yanar Gizo", subtitle:"Zaɓi matakin ilimi ko nau'in amfani don ganin farashin.",
+    studentTitle:"Dalibi", studentPrice:"$15", studentDuration:"A kowane wata",
+    teacherTitle:"Malam", teacherPrice:"$25", teacherDuration:"A kowane wata",
+    generalTitle:"Gabaɗaya / Sauran", generalPrice:"$20", generalDuration:"A kowane wata",
+    subscribe:"Yi Biyan Kuɗi", back:"Baya"},
+yo:{title:"Ètò Ìforúkọsílẹ Lori Ayelujara", subtitle:"Yan ipele ẹkọ rẹ tabi iru lilo lati rii idiyele.",
+    studentTitle:"Akẹ́kọ̀", studentPrice:"$15", studentDuration:"Lóṣù kọọkan",
+    teacherTitle:"Olùkọ́", teacherPrice:"$25", teacherDuration:"Lóṣù kọọkan",
+    generalTitle:"Gbogbogbo / Miiran", generalPrice:"$20", generalDuration:"Lóṣù kọọkan",
+    subscribe:"Forúkọsílẹ", back:"Pada"},
+ig:{title:"Ụdị Ndebanye N'ịntanetị", subtitle:"Họrọ ọkwa agụmakwụkwọ gị ma ọ bụ ụdị ojiji iji hụ ọnụahịa.",
+    studentTitle:"Ụmụakwụkwọ", studentPrice:"$15", studentDuration:"N’ọnwa ọ bụla",
+    teacherTitle:"Ọzụzụ", teacherPrice:"$25", teacherDuration:"N’ọnwa ọ bụla",
+    generalTitle:"Nke Ọzọ", generalPrice:"$20", generalDuration:"N’ọnwa ọ bụla",
+    subscribe:"Debanye", back:"Laghachi"},
+sw:{title:"Mpango wa Usajili Mtandaoni", subtitle:"Chagua kiwango chako cha elimu au aina ya matumizi kuona bei.",
+    studentTitle:"Mwanafunzi", studentPrice:"$15", studentDuration:"Kwa mwezi",
+    teacherTitle:"Mwalimu", teacherPrice:"$25", teacherDuration:"Kwa mwezi",
+    generalTitle:"Kawaida / Nyingine", generalPrice:"$20", generalDuration:"Kwa mwezi",
+    subscribe:"Jiunge", back:"Rudi"},
+ar:{title:"خطط الاشتراك عبر الإنترنت", subtitle:"اختر المستوى التعليمي أو نوع الاستخدام لرؤية الأسعار.",
+    studentTitle:"طالب", studentPrice:"$15", studentDuration:"لكل شهر",
+    teacherTitle:"معلم", teacherPrice:"$25", teacherDuration:"لكل شهر",
+    generalTitle:"عام / آخر", generalPrice:"$20", generalDuration:"لكل شهر",
+    subscribe:"اشترك", back:"رجوع"},
+es:{title:"Planes de Suscripción en Línea", subtitle:"Seleccione su nivel educativo o tipo de uso para ver precios.",
+    studentTitle:"Estudiante", studentPrice:"$15", studentDuration:"Por mes",
+    teacherTitle:"Profesor", teacherPrice:"$25", teacherDuration:"Por mes",
+    generalTitle:"General / Otro", generalPrice:"$20", generalDuration:"Por mes",
+    subscribe:"Suscribirse", back:"Atrás"}
+};
+
+// Apply selected language
+const userLang = localStorage.getItem("selectedLanguageCode") || "en";
+document.querySelectorAll("[data-lang]").forEach(el=>{
+  const key = el.getAttribute("data-lang");
+  if(translations[userLang] && translations[userLang][key]) el.textContent = translations[userLang][key];
+});
+
+// Subscription button
+document.querySelectorAll(".plan-btn").forEach(btn=>{
+  btn.addEventListener("click", e=>{
+    const plan = e.target.closest(".plan-card").dataset.plan;
+    localStorage.setItem("selectedOnlinePlan", plan);
+    window.location.href = "online-payment.html"; // Next page
+  });
+});
+</script>
+
+</body>
+</html>

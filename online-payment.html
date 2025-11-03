@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1.0" />
+<title data-lang="title">StudyBolt | Offline Payment</title>
+<style>
+:root {
+  --bg1:#6B73FF; --bg2:#000DFF; --card:#1e1e2f; --accent:#FFD700;
+  --input-bg:rgba(255,255,255,0.08); --input-focus:rgba(255,215,0,0.12);
+}
+*{box-sizing:border-box;}
+body {
+  margin:0;
+  font-family:'Poppins',sans-serif;
+  background:linear-gradient(135deg,var(--bg1),var(--bg2));
+  color:#fff;
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:24px;
+}
+.card {
+  width:100%;
+  max-width:900px;
+  background:var(--card);
+  border-radius:14px;
+  padding:36px;
+  box-shadow:0 12px 40px rgba(0,0,0,0.45);
+}
+h2 { color:var(--accent); text-align:center; margin-bottom:12px; }
+p.lead { text-align:center; color:#d9d9e6; margin-bottom:24px; }
+#selectedSubscription { font-size:18px; margin-bottom:24px; text-align:center; color:#FFD700; }
+
+form {
+  display:flex;
+  flex-direction:column;
+  gap:18px;
+}
+label { font-weight:600; color:#FFD700; }
+input,textarea,select {
+  width:100%;
+  padding:12px;
+  border-radius:8px;
+  border:none;
+  background:var(--input-bg);
+  color:#fff;
+  outline:none;
+  transition:background .3s;
+}
+input:focus,textarea:focus,select:focus { background:var(--input-focus); }
+
+button.primary {
+  width:100%;
+  padding:14px;
+  font-weight:700;
+  border:none;
+  border-radius:10px;
+  background:var(--accent);
+  color:#000DFF;
+  cursor:pointer;
+  transition:.3s;
+  margin-top:8px;
+}
+button.primary:hover { background:#ffea70; }
+
+a.back {
+  color:var(--accent);
+  text-decoration:underline;
+  display:block;
+  text-align:center;
+  margin-top:16px;
+}
+</style>
+</head>
+<body>
+<main class="card">
+  <h2 data-lang="title">online Payment Verification</h2>
+  <p class="lead" data-lang="subtitle">Submit your payment details to activate your StudyBolt license.</p>
+
+  <div id="selectedSubscription"></div>
+
+  <form id="offlineForm">
+    <label for="fullName" data-lang="nameLabel">Full Name</label>
+    <input type="text" id="fullName" name="fullName" placeholder="Enter your full name" required data-lang="namePlaceholder"/>
+
+    <label for="email" data-lang="emailLabel">Email Address</label>
+    <input type="email" id="email" name="email" placeholder="Enter your email" required data-lang="emailPlaceholder"/>
+
+    <label for="bankName" data-lang="bankLabel">Bank Name</label>
+    <input type="text" id="bankName" name="bankName" placeholder="Enter bank name" required data-lang="bankPlaceholder"/>
+
+    <label for="transactionRef" data-lang="refLabel">Transaction / Receipt Number</label>
+    <input type="text" id="transactionRef" name="transactionRef" placeholder="Enter transaction reference" required data-lang="refPlaceholder"/>
+
+    <label for="proof" data-lang="proofLabel">Upload Proof of Payment (screenshot or receipt)</label>
+    <input type="file" id="proof" name="proof" accept="image/*,.pdf" required />
+
+    <textarea id="note" name="note" rows="3" placeholder="Additional note (optional)" data-lang="notePlaceholder"></textarea>
+
+    <button type="submit" class="primary" data-lang="submitBtn">Submit for Verification</button>
+  </form>
+
+  <a href="subscription.html" class="back" data-lang="back">Back</a>
+</main>
+
+<script>
+// 🌍 Language translations
+const translations = {
+en:{title:"Offline Payment Verification",subtitle:"Submit your payment details to activate your StudyBolt license.",
+nameLabel:"Full Name",namePlaceholder:"Enter your full name",emailLabel:"Email Address",emailPlaceholder:"Enter your email",
+bankLabel:"Bank Name",bankPlaceholder:"Enter bank name",refLabel:"Transaction / Receipt Number",refPlaceholder:"Enter transaction reference",
+proofLabel:"Upload Proof of Payment (screenshot or receipt)",notePlaceholder:"Additional note (optional)",submitBtn:"Submit for Verification",back:"Back"},
+
+zh:{title:"线下付款验证",subtitle:"提交您的付款详细信息以激活 StudyBolt 许可证。",
+nameLabel:"全名",namePlaceholder:"输入您的全名",emailLabel:"电子邮件地址",emailPlaceholder:"输入您的电子邮件",
+bankLabel:"银行名称",bankPlaceholder:"输入银行名称",refLabel:"交易/收据号",refPlaceholder:"输入交易参考",
+proofLabel:"上传付款证明（截图或收据）",notePlaceholder:"附加备注（可选）",submitBtn:"提交验证",back:"返回"},
+
+fr:{title:"Vérification du paiement hors ligne",subtitle:"Soumettez vos informations de paiement pour activer votre licence StudyBolt.",
+nameLabel:"Nom complet",namePlaceholder:"Entrez votre nom complet",emailLabel:"Adresse e-mail",emailPlaceholder:"Entrez votre e-mail",
+bankLabel:"Nom de la banque",bankPlaceholder:"Entrez le nom de la banque",refLabel:"Numéro de transaction/reçu",refPlaceholder:"Entrez la référence de transaction",
+proofLabel:"Téléchargez la preuve de paiement (capture ou reçu)",notePlaceholder:"Note supplémentaire (facultatif)",submitBtn:"Soumettre pour vérification",back:"Retour"},
+
+ha:{title:"Tabbatar da Biyan Kuɗi Na Layi",subtitle:"Shigar da bayanan biyan kuɗinka don kunna lasisin StudyBolt.",
+nameLabel:"Cikakken suna",namePlaceholder:"Shigar da cikakken sunanka",emailLabel:"Adireshin Imel",emailPlaceholder:"Shigar da imel ɗinka",
+bankLabel:"Sunan Banki",bankPlaceholder:"Shigar da sunan banki",refLabel:"Lambar Ma'amala/Resiti",refPlaceholder:"Shigar da lambar ma'amala",
+proofLabel:"Loda hujjar biyan kuɗi (hoto ko rasit)",notePlaceholder:"Karin bayani (na zaɓi)",submitBtn:"Miƙa don Tantancewa",back:"Baya"},
+
+yo:{title:"Ìfọwọsi Ìsanwó Lórí Ayélujára",subtitle:"Fọwọsi àwọn àlàyé ìsanwó rẹ láti mu iwe-aṣẹ StudyBolt ṣiṣẹ.",
+nameLabel:"Orúkọ Kíkún",namePlaceholder:"Tẹ orúkọ kíkún rẹ",emailLabel:"Adirẹsi Ímeélì",emailPlaceholder:"Tẹ imeeli rẹ",
+bankLabel:"Orúkọ Ilé Ìfowópamọ́",bankPlaceholder:"Tẹ orúkọ banki",refLabel:"Nọ́mbà Ìfọwọ́ra/Ìwé Ìsanwó",refPlaceholder:"Tẹ nọmba ìtọ́kasi ìsanwó",
+proofLabel:"Ṣe àfikún ẹ̀rí ìsanwó (screenshot tàbí ìwé-ẹ̀rí)",notePlaceholder:"Àkọsílẹ̀ míì (àṣàyàn)",submitBtn:"Firanṣẹ́ fún Ìfọwọsi",back:"Pada"},
+
+ig:{title:"Nyocha Ụgwọ Offline",subtitle:"Zipụ nkọwa ịkwụ ụgwọ gị iji kpalite ikike StudyBolt gị.",
+nameLabel:"Aha zuru ezu",namePlaceholder:"Tinye aha gị zuru ezu",emailLabel:"Adreesị email",emailPlaceholder:"Tinye email gị",
+bankLabel:"Aha Ụlọ akụ",bankPlaceholder:"Tinye aha ụlọ akụ",refLabel:"Nọmba Nkwụnye ego/Ọdụda",refPlaceholder:"Tinye ntụaka azụmahịa",
+proofLabel:"Bulite Ihe Nketa Ụgwọ (foto ma ọ bụ risiti)",notePlaceholder:"Nkọwa ọzọ (nhọrọ)",submitBtn:"Zipụ maka Nyocha",back:"Laghachi"},
+
+sw:{title:"Uhakiki wa Malipo ya Nje ya Mtandao",subtitle:"Tuma maelezo yako ya malipo ili kuamilisha leseni yako ya StudyBolt.",
+nameLabel:"Jina Kamili",namePlaceholder:"Ingiza jina lako kamili",emailLabel:"Anwani ya Barua Pepe",emailPlaceholder:"Ingiza barua pepe yako",
+bankLabel:"Jina la Benki",bankPlaceholder:"Ingiza jina la benki",refLabel:"Nambari ya Muamala/Risiti",refPlaceholder:"Ingiza kumbukumbu ya muamala",
+proofLabel:"Pakia Ushahidi wa Malipo (picha au risiti)",notePlaceholder:"Kumbuka ya ziada (hiari)",submitBtn:"Tuma kwa Uhakiki",back:"Rudi"},
+
+ar:{title:"التحقق من الدفع دون اتصال",subtitle:"أرسل تفاصيل الدفع الخاصة بك لتفعيل ترخيص StudyBolt.",
+nameLabel:"الاسم الكامل",namePlaceholder:"أدخل اسمك الكامل",emailLabel:"عنوان البريد الإلكتروني",emailPlaceholder:"أدخل بريدك الإلكتروني",
+bankLabel:"اسم البنك",bankPlaceholder:"أدخل اسم البنك",refLabel:"رقم المعاملة / الإيصال",refPlaceholder:"أدخل رقم المعاملة",
+proofLabel:"تحميل إثبات الدفع (صورة أو إيصال)",notePlaceholder:"ملاحظة إضافية (اختياري)",submitBtn:"إرسال للتحقق",back:"رجوع"},
+
+es:{title:"Verificación de Pago Fuera de Línea",subtitle:"Envíe sus detalles de pago para activar su licencia StudyBolt.",
+nameLabel:"Nombre completo",namePlaceholder:"Ingrese su nombre completo",emailLabel:"Correo electrónico",emailPlaceholder:"Ingrese su correo",
+bankLabel:"Nombre del banco",bankPlaceholder:"Ingrese el nombre del banco",refLabel:"Número de transacción / recibo",refPlaceholder:"Ingrese la referencia de transacción",
+proofLabel:"Suba comprobante de pago (captura o recibo)",notePlaceholder:"Nota adicional (opcional)",submitBtn:"Enviar para verificación",back:"Atrás"}
+};
+
+const userLang = localStorage.getItem("selectedLanguageCode") || "en";
+document.querySelectorAll("[data-lang]").forEach(el=>{
+  const key = el.getAttribute("data-lang");
+  if(translations[userLang] && translations[userLang][key]) el.textContent = translations[userLang][key];
+  if(el.placeholder && translations[userLang][key]) el.placeholder = translations[userLang][key];
+});
+
+// 🌍 Display selected subscription
+const selectedPlan = localStorage.getItem("selectedOnlinePlan");
+const planDisplay = document.getElementById("selectedSubscription");
+if(selectedPlan){
+  planDisplay.textContent = `Selected Subscription: ${selectedPlan}`;
+}else{
+  planDisplay.textContent = "No subscription selected.";
+}
+
+// ✅ Form submission
+document.getElementById("offlineForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  alert("Your payment details have been submitted for verification. You will receive confirmation soon.");
+  window.location.href="online-verification.html";
+});
+</script>
+</body>
+</html>
+

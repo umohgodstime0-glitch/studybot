@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1.0" />
+<title data-lang="title">StudyBolt | Offline Payment</title>
+<style>
+:root {
+  --bg1:#6B73FF; --bg2:#000DFF; --card:#1e1e2f; --accent:#FFD700;
+  --input-bg:rgba(255,255,255,0.1); --input-border:rgba(255,255,255,0.2);
+}
+body {
+  margin:0; font-family:'Poppins',sans-serif;
+  background:linear-gradient(135deg,var(--bg1),var(--bg2));
+  color:#fff; min-height:100vh; display:flex; align-items:center; justify-content:center; padding:20px;
+}
+.card {
+  width:100%; max-width:600px; background:var(--card);
+  border-radius:16px; padding:36px;
+  box-shadow:0 10px 35px rgba(0,0,0,0.4);
+}
+h2 { text-align:center; color:var(--accent); margin-bottom:8px; }
+p { text-align:center; color:#ddd; margin-bottom:24px; }
+label { font-weight:600; display:block; margin:12px 0 6px; }
+input, select {
+  width:100%; padding:12px; border-radius:8px;
+  border:1px solid var(--input-border); background:var(--input-bg);
+  color:#fff; font-size:15px;
+}
+input:focus, select:focus { outline:none; border-color:var(--accent); }
+button {
+  width:100%; padding:12px; background:var(--accent); color:#000DFF;
+  font-weight:700; border:none; border-radius:10px; cursor:pointer;
+  transition:0.3s;
+  position: relative;
+  top: 20px;
+}
+button:hover { background:#ffea70; }
+.search-box {
+  position:relative; margin-bottom:16px;
+}
+.search-box input {
+  padding-right:40px;
+  width: 570px;
+}
+.search-box i {
+  position:absolute; right:12px; top:12px; color:#ccc;
+}
+.bank-list {
+  max-height:180px; overflow-y:auto; background:var(--card);
+  border:1px solid var(--input-border); border-radius:8px;
+  display:none; position:absolute; width:100%; z-index:1000;
+}
+.bank-list div {
+  padding:10px; cursor:pointer; transition:0.2s;
+}
+.bank-list div:hover {
+  background:rgba(255,255,255,0.15);
+}
+.back{
+    position: relative;
+    top: 30px;
+    color: #ccc;
+}
+.subscription-info {
+  background:rgba(255,255,255,0.1);
+  padding:14px; border-radius:10px; text-align:center;
+  margin-bottom:20px;
+}
+</style>
+</head>
+<body>
+
+<main class="card">
+  <h2 data-lang="title">Offline Payment</h2>
+  <div class="subscription-info" id="subscriptionInfo">
+    <strong data-lang="selectedPlan">Selected Plan:</strong> <span id="planDetails">Loading...</span>
+  </div>
+
+  <div class="search-box">
+    <label data-lang="bankLabel">Search Your Bank</label>
+    <input type="text" id="bankSearch" placeholder="Type your bank name..." />
+    <i></i>
+    <div id="bankList" class="bank-list"></div>
+  </div>
+
+  <label data-lang="accountNumber">Account Number</label>
+  <input type="text" id="accountNumber" placeholder="Enter account number" />
+
+  <label data-lang="accountName">Account Name</label>
+  <input type="text" id="accountName" placeholder="Enter account name" />
+
+  <button id="payBtn" data-lang="payNow">Proceed to Payment</button>
+  <a class="back" href="offline-subscription.html">back</a>
+</main>
+
+<script>
+// 🌐 Multi-language translations
+const translations = {
+  en: { title:"Offline Payment", selectedPlan:"Selected Plan:", bankLabel:"Search Your Bank",
+        accountNumber:"Account Number", accountName:"Account Name", payNow:"Proceed to Payment" },
+  zh: { title:"离线付款", selectedPlan:"选择的计划：", bankLabel:"搜索您的银行",
+        accountNumber:"账号", accountName:"账户名", payNow:"继续付款" },
+  fr: { title:"Paiement hors ligne", selectedPlan:"Plan sélectionné :", bankLabel:"Recherchez votre banque",
+        accountNumber:"Numéro de compte", accountName:"Nom du compte", payNow:"Procéder au paiement" },
+  ha: { title:"Biyan Kuɗi Na Waje", selectedPlan:"Shirin da aka zaɓa:", bankLabel:"Nema bankinka",
+        accountNumber:"Lambar asusu", accountName:"Sunan asusu", payNow:"Ci gaba da Biyan Kuɗi" },
+  yo: { title:"Ìsanwó Lákọ̀ọ́ọ̀fíìn", selectedPlan:"Ètò tí o yan:", bankLabel:"Wa Banki Rẹ",
+        accountNumber:"Nọ́mbà Àkàǹtì", accountName:"Orúkọ Àkàǹtì", payNow:"Tẹ̀síwájú sí Ìsanwó" },
+  ig: { title:"Ịkwụ Ụgwọ n’Ịntanetị", selectedPlan:"Usoro Ahọrọla:", bankLabel:"Chọọ Ụlọ akụ gị",
+        accountNumber:"Nọmba Akaụntụ", accountName:"Aha Akaụntụ", payNow:"Gaa n'ihu na ịkwụ ụgwọ" },
+  sw: { title:"Malipo Nje ya Mtandao", selectedPlan:"Mpango Uliyochaguliwa:", bankLabel:"Tafuta Benki Yako",
+        accountNumber:"Nambari ya Akaunti", accountName:"Jina la Akaunti", payNow:"Endelea na Malipo" },
+  ar: { title:"الدفع دون اتصال", selectedPlan:"الخطة المختارة:", bankLabel:"ابحث عن بنكك",
+        accountNumber:"رقم الحساب", accountName:"اسم الحساب", payNow:"المتابعة للدفع" },
+  es: { title:"Pago sin conexión", selectedPlan:"Plan seleccionado:", bankLabel:"Busca tu banco",
+        accountNumber:"Número de cuenta", accountName:"Nombre de cuenta", payNow:"Proceder al pago" }
+};
+
+// Apply selected language
+const userLang = localStorage.getItem("selectedLanguageCode") || "en";
+document.querySelectorAll("[data-lang]").forEach(el=>{
+  const key = el.getAttribute("data-lang");
+  if(translations[userLang] && translations[userLang][key]) {
+    el.textContent = translations[userLang][key];
+  }
+});
+
+// 🧾 Load selected subscription from storage
+const selectedPlan = localStorage.getItem("selectedOfflinePlan");
+const planMap = {
+  highSchool:"High School - $120 / 3 months",
+  college:"College - $200 / 3 months",
+  university:"University - $350 / 3 months",
+  trainingCenter:"Training Center - $150 / 3 months",
+  researchInstitute:"Research Institute - $500 / 3 months",
+  corporateTraining:"Corporate Training - $400 / 3 months"
+};
+document.getElementById("planDetails").textContent = planMap[selectedPlan] || "No plan selected";
+
+// 🌍 Full world bank search simulation (sample + searchable)
+const banks = [
+  "Bank of America", "JPMorgan Chase", "HSBC", "Barclays", "First Bank of Nigeria",
+  "GTBank", "Access Bank", "Zenith Bank", "UBA", "Ecobank", "Kuda Bank", "Monzo",
+  "Payoneer", "Wise", "Revolut", "Union Bank", "Fidelity Bank", "Standard Chartered",
+  "CitiBank", "Deutsche Bank", "Santander", "NatWest", "BNP Paribas", "China Bank",
+  "Industrial and Commercial Bank of China", "Bank of Tokyo", "Nigerian Export Bank",
+  "Opay Bank", "Palmpay", "Chime", "Cash App Bank", "Stripe Financial", "Flutterwave", "Paystack"
+];
+
+const bankSearch = document.getElementById("bankSearch");
+const bankList = document.getElementById("bankList");
+
+bankSearch.addEventListener("input", ()=>{
+  const query = bankSearch.value.toLowerCase();
+  bankList.innerHTML = "";
+  if(query.length > 0){
+    const filtered = banks.filter(bank => bank.toLowerCase().includes(query));
+    if(filtered.length > 0){
+      filtered.forEach(b=>{
+        const div = document.createElement("div");
+        div.textContent = b;
+        div.onclick = ()=>{
+          bankSearch.value = b;
+          bankList.style.display = "none";
+        };
+        bankList.appendChild(div);
+      });
+      bankList.style.display = "block";
+    } else {
+      bankList.innerHTML = "<div>No bank found</div>";
+      bankList.style.display = "block";
+    }
+  } else {
+    bankList.style.display = "none";
+  }
+});
+
+document.addEventListener("click",(e)=>{
+  if(!bankList.contains(e.target) && e.target!==bankSearch){
+    bankList.style.display="none";
+  }
+});
+
+// ✅ Fixed redirect to verification page
+document.getElementById("payBtn").addEventListener("click", ()=>{
+  const bank = bankSearch.value.trim();
+  const accNum = document.getElementById("accountNumber").value.trim();
+  const accName = document.getElementById("accountName").value.trim();
+  if(!bank || !accNum || !accName){
+    alert("Please complete all payment details.");
+    return;
+  }
+
+  // Save data for verification page
+  localStorage.setItem("paymentBank", bank);
+  localStorage.setItem("paymentAccountNumber", accNum);
+  localStorage.setItem("paymentAccountName", accName);
+  localStorage.setItem("paymentPlan", planMap[selectedPlan]);
+
+  // Redirect to verification
+  window.location.href = "verification.html";
+});
+</script>
+
+</body>
+</html>

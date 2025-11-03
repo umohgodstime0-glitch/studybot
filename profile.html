@@ -1,0 +1,149 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title data-lang="title">StudyBolt | Choose Role</title>
+<style>
+  body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #6B73FF, #000DFF);
+    color: #fff;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .container {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(12px);
+    border-radius: 20px;
+    padding: 50px;
+    width: 420px;
+    text-align: center;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+  }
+
+  h2 {
+    color: #FFD700;
+    font-size: 28px;
+    margin-bottom: 10px;
+  }
+
+  p {
+    color: #ddd;
+    font-size: 15px;
+    margin-bottom: 30px;
+  }
+
+  .roles {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 30px;
+  }
+
+  .role {
+    background: rgba(255, 255, 255, 0.15);
+    padding: 14px 0;
+    border-radius: 12px;
+    color: #FFD700;
+    font-weight: 600;
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  .role:hover {
+    background: rgba(255, 255, 255, 0.25);
+    border-color: #FFD700;
+  }
+
+  .role.active {
+    background: #FFD700;
+    color: #000DFF;
+  }
+
+  button {
+    width: 100%;
+    padding: 14px;
+    background: #FFD700;
+    color: #000DFF;
+    font-weight: 700;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  button:hover {
+    background: #fff275;
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <h2 data-lang="title">Who Are You?</h2>
+    <p data-lang="subtitle">Select your role to personalize your StudyBolt experience.</p>
+
+    <div class="roles">
+      <div class="role" data-role="student" data-lang="student">🎓 Student</div>
+      <div class="role" data-role="teacher" data-lang="teacher">👨‍🏫 Teacher</div>
+      <div class="role" data-role="organization" data-lang="organization">🏫 Organization</div>
+      <div class="role" data-role="individual" data-lang="individual">🧠 Individual Learner</div>
+    </div>
+
+    <button id="continueBtn" data-lang="continue">Continue</button>
+  </div>
+
+  <script>
+    // 🌍 Multi-language translations
+    const translations = {
+      en: { title: "Who Are You?", subtitle: "Select your role to personalize your StudyBolt experience.", student: "🎓 Student", teacher: "👨‍🏫 Teacher", organization: "🏫 Organization", individual: "🧠 Individual Learner", continue: "Continue", alert_select_role: "Please select a role before continuing." },
+      fr: { title: "Qui êtes-vous ?", subtitle: "Sélectionnez votre rôle pour personnaliser votre expérience StudyBolt.", student: "🎓 Étudiant", teacher: "👨‍🏫 Enseignant", organization: "🏫 Organisation", individual: "🧠 Apprenant individuel", continue: "Continuer", alert_select_role: "Veuillez sélectionner un rôle avant de continuer." },
+      sw: { title: "Wewe ni nani?", subtitle: "Chagua jukumu lako ili StudyBolt ibinafsishe uzoefu wako.", student: "🎓 Mwanafunzi", teacher: "👨‍🏫 Mwalimu", organization: "🏫 Shirika", individual: "🧠 Mjifunzaji binafsi", continue: "Endelea", alert_select_role: "Tafadhali chagua jukumu kabla ya kuendelea." },
+      ha: { title: "Wane ne kai?", subtitle: "Zaɓi matsayinka don StudyBolt ta daidaita maka kwarewa.", student: "🎓 Dalibi", teacher: "👨‍🏫 Malami", organization: "🏫 Ƙungiya", individual: "🧠 Mai koyo da kansa", continue: "Ci gaba", alert_select_role: "Da fatan zaɓi matsayi kafin ci gaba." },
+      yo: { title: "Tani iwọ?", subtitle: "Yan ipa rẹ lati ṣe iriri StudyBolt ti ara rẹ.", student: "🎓 Akeko", teacher: "👨‍🏫 Olukọ", organization: "🏫 Ajọ", individual: "🧠 Ẹkọ ẹni kọọkan", continue: "Tesiwaju", alert_select_role: "Jọwọ yan ipa ṣaaju tesiwaju." },
+      ig: { title: "Ònye ị bụ?", subtitle: "Họrọ ọrụ gị iji mee ka ahụmịhe StudyBolt gị dị iche.", student: "🎓 Student", teacher: "👨‍🏫 Teacher", organization: "🏫 Organization", individual: "🧠 Individual Learner", continue: "Gaa n'ihu", alert_select_role: "Biko họrọ ọrụ tupu ị gaa n'ihu." },
+      ar: { title: "من أنت؟", subtitle: "اختر دورك لتخصيص تجربة StudyBolt الخاصة بك.", student: "🎓 طالب", teacher: "👨‍🏫 معلم", organization: "🏫 منظمة", individual: "🧠 متعلم فردي", continue: "استمر", alert_select_role: "يرجى اختيار دور قبل المتابعة." },
+      zh: { title: "你是谁？", subtitle: "选择你的角色以个性化你的 StudyBolt 体验。", student: "🎓 学生", teacher: "👨‍🏫 教师", organization: "🏫 组织", individual: "🧠 个人学习者", continue: "继续", alert_select_role: "请在继续之前选择一个角色。" },
+      es: { title: "¿Quién eres?", subtitle: "Selecciona tu rol para personalizar tu experiencia en StudyBolt.", student: "🎓 Estudiante", teacher: "👨‍🏫 Profesor", organization: "🏫 Organización", individual: "🧠 Aprendiz individual", continue: "Continuar", alert_select_role: "Por favor selecciona un rol antes de continuar." }
+    };
+
+    // ✅ Apply chosen language
+    const userLang = localStorage.getItem("selectedLanguageCode") || "zh";
+    const elements = document.querySelectorAll("[data-lang]");
+    if(translations[userLang]){
+      elements.forEach(el=>{
+        const key = el.getAttribute("data-lang");
+        el.textContent = translations[userLang][key];
+      });
+    }
+
+    // 🎯 Role selection
+    const roles = document.querySelectorAll(".role");
+    let selectedRole = null;
+    roles.forEach(role=>{
+      role.addEventListener("click", ()=>{
+        roles.forEach(r=>r.classList.remove("active"));
+        role.classList.add("active");
+        selectedRole = role.getAttribute("data-role");
+      });
+    });
+
+    // 🚀 Continue button
+    document.getElementById("continueBtn").addEventListener("click", ()=>{
+      if(!selectedRole){
+        alert(translations[userLang].alert_select_role);
+        return;
+      }
+      localStorage.setItem("selectedRole", selectedRole);
+      window.location.href = `${selectedRole}-profile.html`;
+    });
+  </script>
+</body>
+</html>
