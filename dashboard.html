@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>StudyBolt — Ultimate Student Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root{
+      --bg1:#071032; --bg2:#0b1026; --accent1:#6B73FF; --accent2:#00E0FF; --glass: rgba(255,255,255,0.04);
+      --neon:#7CFFFA; --card:#0f1724; --muted: rgba(255,255,255,0.65);
+    }
+    html,body{height:100%}
+    body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial; background:linear-gradient(180deg,var(--bg1),var(--bg2)); color:#EAF2FF;}
+
+    /* Holographic particle background */
+    .stage{position:fixed; inset:0; z-index:0; overflow:hidden;}
+    .neb{position:absolute; width:200%; height:200%; top:-50%; left:-50%; background:radial-gradient(circle at 10% 20%, rgba(107,115,255,0.08), transparent 8%), radial-gradient(circle at 80% 80%, rgba(0,224,255,0.04), transparent 12%); filter:blur(60px); transform:rotate(10deg);}
+
+    /* glass panel */
+    .glass{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); border:1px solid rgba(255,255,255,0.04); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);}
+    .panel{border-radius:16px;}
+
+    /* neon border */
+    .neon{box-shadow: 0 6px 30px rgba(107,115,255,0.12), inset 0 0 30px rgba(0,224,255,0.03); border:1px solid rgba(108,114,255,0.18);} 
+
+    /* floating widgets */
+    .floaty{transform:translateZ(0); transition: transform .35s cubic-bezier(.2,.9,.3,1);}
+    .floaty:hover{transform:translateY(-8px) scale(1.01)}
+
+    /* avatar ring */
+    .avatar-ring{position:relative}
+    .avatar-ring:before{content:''; position:absolute; inset:-6px; border-radius:999px; background:linear-gradient(90deg,var(--accent1),var(--accent2)); filter:blur(12px); opacity:0.9}
+
+    /* small helpers */
+    .muted{color:var(--muted)}
+    .small{font-size:0.875rem}
+
+    /* focus-lock fullscreen */
+    #focusLockOverlay{position:fixed; inset:0; background:radial-gradient(circle at 50% 30%, rgba(7,16,50,0.9), rgba(3,6,15,0.95)); display:flex; align-items:center; justify-content:center; z-index:60;}
+
+    /* animations */
+    @keyframes pulse {0%{box-shadow:0 0 0 0 rgba(124,255,250,0.12)} 70%{box-shadow:0 0 0 18px rgba(124,255,250,0)} 100%{box-shadow:0 0 0 0 rgba(124,255,250,0)}}
+    .pulse{animation: pulse 2.8s infinite}
+
+    /* responsive fixes */
+    @media (max-width:768px){ .desktop-only{display:none} }
+
+    /* Sidebar slide animation */
+    .sidebar-slide {
+      transform: translateX(-100%);
+      transition: transform 0.3s ease-in-out;
+    }
+    .sidebar-slide.open {
+      transform: translateX(0);
+    }
+
+    /* Sidebar solid background */
+    #sidebar {
+      background: var(--bg1);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-right: 2px solid rgba(255,255,255,0.2);
+    }
+
+    /* Desktop: sidebar pushes main content, no overlay, show toggle bar */
+    @media (min-width: 768px) {
+      #toggleBar {
+        display: block;
+      }
+      .sidebar-slide {
+        width: 0;
+        transition: width 0.3s ease-in-out;
+      }
+      .sidebar-slide.open {
+        width: 18rem;
+      }
+      #sidebar {
+        position: relative;
+        top: auto;
+        left: auto;
+        height: auto;
+        margin: 0;
+        z-index: auto;
+        transform: none;
+      }
+      #sidebarToggle {
+        display: none;
+      }
+    }
+
+    /* Mobile: overlay sidebar, show top toggle */
+    @media (max-width: 767px) {
+      #sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 100vh;
+        margin: 0;
+        z-index: 50;
+      }
+    }
+
+    /* Page sections */
+    .page-section {
+      display: none;
+    }
+    .page-section.active {
+      display: block;
+    }
+
+  </style>
+</head>
+<body>
+  <!-- Toggle Bar -->
+  <div id="toggleBar" class="fixed top-0 left-0 right-0 bg-black/40 p-0 z-60 flex justify-start">
+    <button type="button" id="sidebarToggleTop" class="p-4 rounded-lg glass neon" aria-label="Toggle sidebar">☰</button>
+  </div>
+
+  <div class="stage"><div class="neb"></div></div>
+
+  <!-- Top Navigation -->
+  <header class="relative z-40 mt-4 flex items-center justify-between p-4 md:p-6">
+    <div class="flex items-center gap-4">
+      <button id="sidebarToggle" class="p-2 rounded-lg glass neon" aria-label="Toggle sidebar">☰</button>
+      <div class="flex items-center gap-3">
+        <div class="w-12 h-12 rounded-xl flex items-center justify-center neon panel">SB</div>
+        <div>
+          <div class="text-sm font-semibold">StudyBolt</div>
+          <div class="text-xs muted">Futuristic Learning HQ</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-3">
+      <div class="flex items-center gap-2 glass p-2 rounded-xl">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none"><path d="M21 21l-4.35-4.35" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <input id="globalSearch" placeholder="Search courses, tasks, AI tips..." class="bg-transparent outline-none text-sm w-56 md:w-96" aria-label="Search courses, tasks, AI tips" title="Search courses, tasks, AI tips" />
+      </div>
+
+      <select id="topLang" class="glass p-2 rounded-lg text-black small" aria-label="Select language" title="Select language">
+        <option value="en">EN</option><option value="zh">中文</option><option value="yo">YO</option><option value="ig">IG</option>
+      </select>
+
+      <button id="notifBtn" class="glass p-2 rounded-lg">🔔 <span id="notifCount" class="ml-1 text-xs">3</span></button>
+      <div class="relative">
+        <img id="topAvatar" src="" alt="avatar" class="w-10 h-10 rounded-full object-cover border-2 border-white/20" />
+      </div>
+    </div>
+  </header>
+
+  <div class="flex relative z-30">
+    <!-- Sidebar -->
+    <aside id="sidebar" class="sidebar-slide w-72 p-6 glass neon panel m-4 h-[calc(100vh-96px)] overflow-auto">
+      <div class="flex justify-end mb-4">
+        <button id="sidebarClose" class="p-2 rounded-lg glass neon md:hidden" aria-label="Close sidebar">✕</button>
+      </div>
+      <div class="flex items-center gap-3 mb-6">
+        <div class="w-12 h-12 rounded-full avatar-ring overflow-hidden"><img id="sideAvatar" src="" alt="av" class="w-full h-full object-cover"/></div>
+        <div>
+          <div id="userName" class="font-semibold">Student</div>
+          <div class="text-xs muted">Level 7 • Computer Science</div>
+        </div>
+      </div>
+
+      <nav class="space-y-2">
+        <a class="block p-3 rounded-lg hover:bg-white/3 transition floaty" href="#dashboard">🏠 Dashboard</a>
+        <a class="block p-3 rounded-lg hover:bg-white/3 transition floaty" href="#subjects">📚 Subjects</a>
+        <a class="block p-3 rounded-lg hover:bg-white/3 transition floaty" href="#continue">▶️ Continue Learning</a>
+        <a class="block p-3 rounded-lg hover:bg-white/3 transition floaty" href="#ai">🤖 AI Tutor</a>
+        <a class="block p-3 rounded-lg hover:bg-white/3 transition floaty" href="#plan">🗓 Daily Plan</a>
+        <a class="block p-3 rounded-lg hover:bg-white/3 transition floaty" href="#timer">⏱ Timer</a>
+        <a class="block p-3 rounded-lg hover:bg-white/3 transition floaty" href="#progress">📈 Progress</a>
+        <a class="block p-3 rounded-lg hover:bg-white/3 transition floaty" href="#rewards">🏆 Rewards</a>
+        <a class="block p-3 rounded-lg hover:bg-white/3 transition floaty" href="#settings">⚙️ Settings</a>
+      </nav>
+
+      <div class="mt-6 p-4 glass rounded-xl">
+        <div class="text-xs muted">Quick Stats</div>
+        <div class="mt-3 text-sm">XP: <strong id="xpCount">4,120</strong></div>
+        <div class="mt-2 text-sm">Streak: <strong id="streak">12 days</strong></div>
+        <div class="mt-3 w-full bg-white/6 h-2 rounded-full"><div id="xpBar" class="h-2 rounded-full" style="width:42%; background:linear-gradient(90deg,var(--accent1),var(--accent2));"></div></div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 p-6 md:p-8">
+      <!-- 16 Main Student Dashboard -->
+      <section id="dashboard" class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="col-span-2 glass p-6 panel neon panel">
+          <div class="flex items-start justify-between">
+            <div>
+              <h2 class="text-2xl font-semibold">Good evening, <span id="greetName">Student</span></h2>
+              <div class="muted small">Here’s your study snapshot and today’s prioritized tasks.</div>
+            </div>
+            <div class="text-right">
+              <div class="small muted">Today • <strong id="todayDate"></strong></div>
+              <div class="mt-2"><button id="focusLockBtn" class="p-2 rounded-lg glass pulse">Activate Focus Lock</button></div>
+            </div>
+          </div>
+
+          <!-- 18 Continue Learning -->
+          <div id="continue" class="mt-6">
+            <h3 class="text-lg font-medium">Continue Learning</h3>
+            <div class="mt-3 flex gap-3 overflow-x-auto py-3">
+              <!-- sample resume cards -->
+              <div class="min-w-[260px] glass p-4 rounded-xl">
+                <div class="flex items-center justify-between"><div><strong>Calculus I</strong><div class="small muted">Chapter 4 • Limits</div></div><div class="text-sm muted">72%</div></div>
+                <div class="mt-4 w-full bg-white/6 h-2 rounded-full"><div style="width:72%; height:8px; background:linear-gradient(90deg,var(--accent1),var(--accent2));" class="rounded-full"></div></div>
+                <div class="mt-4 flex gap-2"><button class="flex-1 p-2 rounded-lg glass">Resume</button><button class="p-2 rounded-lg glass">Notes</button></div>
+              </div>
+              <div class="min-w-[260px] glass p-4 rounded-xl">
+                <div class="flex items-center justify-between"><div><strong>Physics II</strong><div class="small muted">Lab • Waves</div></div><div class="text-sm muted">43%</div></div>
+                <div class="mt-4 w-full bg-white/6 h-2 rounded-full"><div style="width:43%; height:8px; background:linear-gradient(90deg,#ff7ab6,#6b73ff);" class="rounded-full"></div></div>
+                <div class="mt-4 flex gap-2"><button class="flex-1 p-2 rounded-lg glass">Resume</button><button class="p-2 rounded-lg glass">Resources</button></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 19 AI Tutor Greeting Card + 24 AI Suggestions Feed -->
+          <div class="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="col-span-2 glass p-4 rounded-xl">
+              <div class="flex items-center justify-between">
+                <div>
+                  <div class="text-sm muted">AI Tutor • Personalized</div>
+                  <div class="text-lg font-semibold" id="aiGreet">Hi! Based on your progress, try a 25-min focus session on Calculus.</div>
+                </div>
+                <div>
+                  <button id="aiAct" class="p-2 rounded-lg glass">Start Session</button>
+                </div>
+              </div>
+
+              <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div class="glass p-3 rounded-lg small">
+                  <div class="font-medium">Suggested Reading</div>
+                  <div class="muted small">Review limits in Chapter 4 — 18 slides</div>
+                </div>
+                <div class="glass p-3 rounded-lg small">
+                  <div class="font-medium">Practice Quiz</div>
+                  <div class="muted small">10 questions • Est. 12 minutes</div>
+                </div>
+              </div>
+
+            </div>
+
+            <div class="glass p-4 rounded-xl">
+              <div class="text-sm muted">AI Suggestions</div>
+              <ul id="aiFeed" class="mt-3 space-y-3 small">
+                <li class="glass p-2 rounded-lg">Flashcard set: Limits — 20 cards <button class="ml-2 p-1 rounded glass">Open</button></li>
+                <li class="glass p-2 rounded-lg">Micro-lesson: Derivatives — 8 min <button class="ml-2 p-1 rounded glass">Play</button></li>
+              </ul>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- 25 Learning Progress Summary + 26 Points & Rewards Preview + 27 Notifications -->
+        <aside class="glass p-6 panel rounded-xl">
+          <div class="flex items-center justify-between">
+            <div>
+              <div class="text-sm muted">Progress Summary</div>
+              <div class="text-lg font-semibold">Overall Mastery</div>
+            </div>
+            <div class="text-right small muted">Next goal: 5,000 XP</div>
+          </div>
+
+          <div class="mt-4">
+            <!-- simple svg radial progress -->
+            <svg viewBox="0 0 36 36" class="w-24 h-24 mx-auto">
+              <path d="M18 2a16 16 0 1 0 0 32a16 16 0 1 0 0-32" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="4"/>
+              <path id="masteryArc" d="" fill="none" stroke="url(#g1)" stroke-width="4" stroke-linecap="round"/>
+              <defs><linearGradient id="g1" x1="0%" x2="100%"><stop offset="0%" stop-color="#6B73FF"/><stop offset="100%" stop-color="#00E0FF"/></linearGradient></defs>
+              <text x="18" y="20" text-anchor="middle" font-size="8" fill="#EAF2FF">72%</text>
+            </svg>
+
+            <div class="mt-4 text-sm muted">Badges</div>
+            <div class="mt-3 flex gap-2">
+              <div class="glass p-2 rounded-lg small">🏅 Consistency</div>
+              <div class="glass p-2 rounded-lg small">⚡ Speed Learner</div>
+            </div>
+
+            <div class="mt-6">
+              <div class="text-sm muted">Notifications</div>
+              <div id="notifList" class="mt-2 space-y-2 small">
+                <div class="glass p-2 rounded-lg">Assignment due in 3 days: Physics Lab</div>
+                <div class="glass p-2 rounded-lg">New AI suggestion: Practice Quiz</div>
+              </div>
+            </div>
+
+            <div class="mt-6">
+              <div class="text-sm muted">Rewards Preview</div>
+              <div class="mt-2 glass p-3 rounded-lg">
+                <div class="small muted">Points: <strong id="points">1,230</strong></div>
+                <div class="mt-2 w-full bg-white/6 h-2 rounded-full"><div style="width:24%; height:8px; background:linear-gradient(90deg,var(--accent1),var(--accent2));" class="rounded-full"></div></div>
+              </div>
+            </div>
+
+          </div>
+        </aside>
+      </section>
+
+      <!-- 17 Subject Overview Grid -->
+      <section id="subjects" class="mt-8 glass p-6 panel rounded-xl">
+        <div class="flex items-center justify-between">
+          <h3 class="text-lg font-semibold">Subject Overview</h3>
+          <div class="small muted">Filter: <select id="subjectFilter" class="bg-transparent text-sm outline-none" aria-label="Filter subjects" title="Filter subjects"><option>All</option><option>STEM</option><option>Humanities</option></select></div>
+        </div>
+        <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="glass p-4 rounded-xl panel floaty">
+            <div class="flex items-center justify-between"><div><strong>Calculus I</strong><div class="small muted">4 modules</div></div><div class="text-sm muted">72%</div></div>
+            <div class="mt-3 w-full bg-white/6 h-2 rounded-full"><div style="width:72%; height:8px; background:linear-gradient(90deg,var(--accent1),var(--accent2));" class="rounded-full"></div></div>
+          </div>
+          <div class="glass p-4 rounded-xl panel floaty">
+            <div class="flex items-center justify-between"><div><strong>Physics II</strong><div class="small muted">6 modules</div></div><div class="text-sm muted">43%</div></div>
+            <div class="mt-3 w-full bg-white/6 h-2 rounded-full"><div style="width:43%; height:8px; background:linear-gradient(90deg,#ff7ab6,#6b73ff);" class="rounded-full"></div></div>
+          </div>
+          <div class="glass p-4 rounded-xl panel floaty">
+            <div class="flex items-center justify-between"><div><strong>History</strong><div class="small muted">2 modules</div></div><div class="text-sm muted">88%</div></div>
+            <div class="mt-3 w-full bg-white/6 h-2 rounded-full"><div style="width:88%; height:8px; background:linear-gradient(90deg,#ffd86b,#6b73ff);" class="rounded-full"></div></div>
+          </div>
+          <div class="glass p-4 rounded-xl panel floaty">
+            <div class="flex items-center justify-between"><div><strong>Computer Science</strong><div class="small muted">8 modules</div></div><div class="text-sm muted">55%</div></div>
+            <div class="mt-3 w-full bg-white/6 h-2 rounded-full"><div style="width:55%; height:8px; background:linear-gradient(90deg,#7affc2,#6b73ff);" class="rounded-full"></div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 20 Daily Study Plan Page -->
+      <section id="plan" class="mt-8 grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="col-span-2 glass p-6 panel rounded-xl">
+          <div class="flex items-center justify-between">
+            <h3 class="text-lg font-semibold">Daily Study Plan</h3>
+            <div class="small muted">Auto-generated • Editable</div>
+          </div>
+
+          <ul id="dailyList" class="mt-4 space-y-3">
+            <li class="glass p-3 rounded-lg flex items-center justify-between"><div><strong>08:00</strong> • Review Calculus notes</div><div><button class="p-1 rounded glass">Done</button></div></li>
+            <li class="glass p-3 rounded-lg flex items-center justify-between"><div><strong>10:00</strong> • Physics lab prep</div><div><button class="p-1 rounded glass">Done</button></div></li>
+            <li class="glass p-3 rounded-lg flex items-center justify-between"><div><strong>14:00</strong> • AI tutor session</div><div><button class="p-1 rounded glass">Join</button></div></li>
+          </ul>
+
+        </div>
+
+        <!-- 22 StudyBolt Timer / Schedule Page -->
+        <aside id="timer" class="glass p-6 panel rounded-xl">
+          <h3 class="text-lg font-semibold">Timer & Schedule</h3>
+          <div class="mt-4 text-center">
+            <div id="timerDisplay" class="text-4xl font-semibold">25:00</div>
+            <div class="mt-3 flex gap-2"><button id="startTimer" class="p-2 rounded-lg glass">Start</button><button id="stopTimer" class="p-2 rounded-lg glass">Stop</button><button id="resetTimer" class="p-2 rounded-lg glass">Reset</button></div>
+            <div class="mt-4 small muted">Pomodoro mode: 25 / 5</div>
+          </div>
+        </aside>
+      </section>
+
+      <!-- 23 Study Reminder Settings + 28 Settings Menu -->
+      <section id="settings" class="mt-8 glass p-6 panel rounded-xl">
+        <div class="flex items-center justify-between"><h3 class="text-lg font-semibold">Settings & Reminders</h3><div class="small muted">Account • Reminders • Privacy</div></div>
+        <div class="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="glass p-4 rounded-lg">
+            <div class="small muted">Reminder Channels</div>
+            <div class="mt-2"><label><input type="checkbox" id="remPush" checked /> Push Notifications</label></div>
+            <div><label><input type="checkbox" id="remEmail" /> Email</label></div>
+          </div>
+          <div class="glass p-4 rounded-lg">
+            <div class="small muted">Daily Reminder Time</div>
+            <input id="remTime" type="time" class="mt-2 p-2 rounded-lg text-black" aria-label="Daily reminder time" />
+          </div>
+        </div>
+      </section>
+
+      <!-- 24 AI Suggestions Feed (expanded section) already included earlier -->
+
+      <!-- 27 Notification Center + 29 Feedback Form + 30 Logout Confirmation -->
+      <div class="mt-8 flex gap-4">
+        <button id="openNotif" class="p-3 rounded-lg glass">Open Notifications</button>
+        <button id="openFeedback" class="p-3 rounded-lg glass">Send Feedback</button>
+        <button id="logoutBtn" class="p-3 rounded-lg glass">Logout</button>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- Focus Lock Overlay (21) -->
+  <div id="focusLockOverlay" style="display:none">
+    <div class="text-center glass p-8 rounded-2xl">
+      <h2 class="text-2xl font-semibold">Focus Lock Mode</h2>
+      <p class="muted mt-2">Distraction-free study session activated. Notifications and extra UI are hidden.</p>
+      <div class="mt-4"><button id="exitFocus" class="p-2 rounded-lg glass">Exit Focus Lock</button></div>
+    </div>
+  </div>
+
+  <!-- Notifications Modal -->
+  <div id="notifModal" class="fixed inset-0 z-50 hidden items-center justify-center">
+    <div class="absolute inset-0 bg-black/60"></div>
+    <div class="relative glass p-6 rounded-xl w-[min(720px,95%)]">
+      <div class="flex items-center justify-between"><h3 class="text-lg font-semibold">Notifications</h3><button id="closeNotif">✕</button></div>
+      <div class="mt-4" id="notifModalList"></div>
+    </div>
+  </div>
+
+  <!-- Feedback Modal -->
+  <div id="feedbackModal" class="fixed inset-0 z-50 hidden items-center justify-center">
+    <div class="absolute inset-0 bg-black/60"></div>
+    <div class="relative glass p-6 rounded-xl w-[min(720px,95%)]">
+      <div class="flex items-center justify-between"><h3 class="text-lg font-semibold">Send Feedback</h3><button id="closeFeedback">✕</button></div>
+      <textarea id="feedbackText" class="w-full mt-4 p-3 rounded-lg text-black" rows="6" placeholder="What can we improve?"></textarea>
+      <div class="mt-4 flex justify-end"><button id="sendFeedback" class="p-2 rounded-lg glass">Send</button></div>
+    </div>
+  </div>
+
+  <!-- Logout Confirmation -->
+  <div id="logoutModal" class="fixed inset-0 z-50 hidden items-center justify-center">
+    <div class="absolute inset-0 bg-black/60"></div>
+    <div class="relative glass p-6 rounded-xl w-[min(400px,95%)] text-center">
+      <h3 class="text-lg font-semibold">Confirm Logout</h3>
+      <p class="muted mt-2">Are you sure you want to logout?</p>
+      <div class="mt-4 flex gap-2 justify-center"><button id="confirmLogout" class="p-2 rounded-lg glass">Logout</button><button id="cancelLogout" class="p-2 rounded-lg glass">Cancel</button></div>
+    </div>
+  </div>
+
+  <script>
+    // Basic initialization
+    document.getElementById('todayDate').textContent = new Date().toLocaleDateString();
+
+    // Sidebar toggle
+    const sidebar = document.getElementById('sidebar');
+    document.getElementById('sidebarToggle').addEventListener('click', ()=> sidebar.classList.toggle('open'));
+    document.getElementById('sidebarToggleTop').addEventListener('click', ()=> sidebar.classList.toggle('open'));
+    document.getElementById('sidebarClose').addEventListener('click', ()=> sidebar.classList.remove('open'));
+
+    // Avatar & profile storage
+    const topAvatar = document.getElementById('topAvatar'); const sideAvatar = document.getElementById('sideAvatar'); const userName = document.getElementById('userName'); const greetName = document.getElementById('greetName');
+    function loadProfile(){
+      const p = JSON.parse(localStorage.getItem('sb_profile')||'{}');
+      if(p.name){ userName.textContent = p.name; greetName.textContent = p.name; document.getElementById('greetName').textContent = p.name; }
+      if(p.avatar){ topAvatar.src=p.avatar; sideAvatar.src=p.avatar; }
+    }
+    loadProfile();
+
+    // Notifications
+    const notifBtn = document.getElementById('notifBtn'); const notifModal = document.getElementById('notifModal'); const notifModalList = document.getElementById('notifModalList'); const openNotif = document.getElementById('openNotif');
+    const notifications = [
+      {text:'Assignment due in 3 days: Physics Lab'},
+      {text:'New AI suggestion: Practice Quiz'},
+      {text:'You earned 50 XP!'}
+    ];
+    function renderNotifs(){ notifModalList.innerHTML = notifications.map(n=>`<div class=\"glass p-3 rounded-lg mt-2\">${n.text}</div>`).join(''); document.getElementById('notifCount').textContent = notifications.length; }
+    renderNotifs();
+    notifBtn.addEventListener('click', ()=>{ notifModal.classList.remove('hidden'); notifModal.style.display='flex'; });
+    document.getElementById('closeNotif').addEventListener('click', ()=>{ notifModal.style.display='none'; notifModal.classList.add('hidden'); });
+    openNotif.addEventListener('click', ()=>{ notifModal.style.display='flex'; notifModal.classList.remove('hidden'); });
+
+    // Feedback
+    const feedbackModal = document.getElementById('feedbackModal'); document.getElementById('openFeedback').addEventListener('click', ()=>{ feedbackModal.style.display='flex'; feedbackModal.classList.remove('hidden'); }); document.getElementById('closeFeedback').addEventListener('click', ()=>{ feedbackModal.style.display='none'; feedbackModal.classList.add('hidden'); }); document.getElementById('sendFeedback').addEventListener('click', ()=>{ const t=document.getElementById('feedbackText').value; if(!t) return alert('Please write feedback.'); alert('Thanks — feedback sent.'); document.getElementById('feedbackText').value=''; feedbackModal.style.display='none'; feedbackModal.classList.add('hidden'); });
+
+    // Logout
+    const logoutModal = document.getElementById('logoutModal'); document.getElementById('logoutBtn').addEventListener('click', ()=>{ logoutModal.style.display='flex'; logoutModal.classList.remove('hidden'); }); document.getElementById('cancelLogout').addEventListener('click', ()=>{ logoutModal.style.display='none'; logoutModal.classList.add('hidden'); }); document.getElementById('confirmLogout').addEventListener('click', ()=>{ localStorage.removeItem('sb_profile'); alert('Logged out.'); location.reload(); });
+
+    // Focus Lock
+    const focusOverlay = document.getElementById('focusLockOverlay'); document.getElementById('focusLockBtn').addEventListener('click', ()=>{ focusOverlay.style.display='flex'; focusOverlay.classList.remove('hidden'); document.body.style.overflow='hidden'; }); document.getElementById('exitFocus').addEventListener('click', ()=>{ focusOverlay.style.display='none'; document.body.style.overflow='auto'; });
+
+    // Timer (simple pomodoro)
+    let timer = null; let seconds = 25*60; const timerDisplay = document.getElementById('timerDisplay'); function format(s){ const m=Math.floor(s/60); const r=s%60; return `${String(m).padStart(2,'0')}:${String(r).padStart(2,'0')}` }
+    timerDisplay.textContent = format(seconds);
+    document.getElementById('startTimer').addEventListener('click', ()=>{ if(timer) return; timer = setInterval(()=>{ seconds--; timerDisplay.textContent = format(seconds); if(seconds<=0){ clearInterval(timer); timer=null; alert('Session complete!'); seconds=25*60; timerDisplay.textContent=format(seconds);} },1000); });
+    document.getElementById('stopTimer').addEventListener('click', ()=>{ clearInterval(timer); timer=null; }); document.getElementById('resetTimer').addEventListener('click', ()=>{ clearInterval(timer); timer=null; seconds=25*60; timerDisplay.textContent=format(seconds); });
+
+    // Simple AI greet change
+    document.getElementById('aiAct').addEventListener('click', ()=>{ alert('Starting AI suggested 25-minute session...'); document.getElementById('aiGreet').textContent='Session started — good luck!'; });
+
+    // Download profile/export: reuse earlier pattern
+    function downloadBlob(filename, content, type='application/json'){ const blob = new Blob([content], {type}); const url=URL.createObjectURL(blob); const a=document.createElement('a'); a.href=url; a.download=filename; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);}    
+
+    // Quick master arc (set via stroke-dasharray)
+    (function setMastery(){ const mastery=72; const circle = document.querySelector('#masteryArc'); const radius=16; const circumference = 2*Math.PI*radius; const offset = circumference*(1-mastery/100); circle.setAttribute('d', 'M18 2a16 16 0 1 0 0 32a16 16 0 1 0 0-32'); circle.setAttribute('stroke-dasharray', circumference); circle.setAttribute('stroke-dashoffset', offset); })();
+
+    // quick load local profile into demo if exists
+    window.addEventListener('load', ()=> loadProfile());
+  </script>
+
+</body>
+</html>
